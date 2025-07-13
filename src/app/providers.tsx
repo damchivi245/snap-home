@@ -1,9 +1,17 @@
 "use client";
 import StoreProvider from "@/state/redux";
+import { Authenticator } from "@aws-amplify/ui-react";
 import React, { ReactNode } from "react";
+import Auth from "./(auth)/authProvider";
 
-const providers = ({ children }: { children: ReactNode }) => {
-  return <StoreProvider>{children}</StoreProvider>;
+const Providers = ({ children }: { children: ReactNode }) => {
+  return (
+    <StoreProvider>
+      <Authenticator.Provider>
+        <Auth>{children}</Auth>
+      </Authenticator.Provider>
+    </StoreProvider>
+  );
 };
 
-export default providers;
+export default Providers;

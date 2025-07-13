@@ -3,8 +3,21 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import { Button } from "./ui/button";
+import { useGetAuthUserQuery } from "@/state/api";
+import { usePathname, useRouter } from "next/navigation";
+import { signOut } from "aws-amplify/auth";
 
 const Navbar = () => {
+  const { data: authUser } = useGetAuthUserQuery();
+  const router = useRouter();
+  const pathName = usePathname();
+  const idDashboard =
+    pathName.includes("/managers") || pathName.includes("/tenants");
+
+  const handleSignOut = async () => {
+    await signOut();
+    window.location.href = "/";
+  };
   return (
     <div
       className={`fixed top-0 left-0 z-50 w-full shadow-xl h-[${NAVBAR_HEIGHT}px]`}
@@ -31,7 +44,7 @@ const Navbar = () => {
           Discover your rental apartment with our advanced search
         </p>
         <div className="flex items-center gap-5">
-          <Link href={"/sign-in"}>
+          <Link href={"/signin"}>
             <Button
               className="flex items-center justify-between"
               variant={"outline"}
@@ -39,7 +52,7 @@ const Navbar = () => {
               Sign In
             </Button>
           </Link>
-          <Link href={"/sign-up"}>
+          <Link href={"/signup"}>
             <Button className="flex items-center justify-between">
               Sign Up
             </Button>
