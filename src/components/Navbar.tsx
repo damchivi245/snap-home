@@ -1,18 +1,49 @@
 import { NAVBAR_HEIGHT } from "@/lib/constants";
+import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import { Button } from "./ui/button";
 
 const Navbar = () => {
   return (
     <div
       className={`fixed top-0 left-0 z-50 w-full shadow-xl h-[${NAVBAR_HEIGHT}px]`}
     >
-      <div className="flex items-center justify-center w-full px-3 py-8 bg-primary text-muted">
+      <div className="flex items-center justify-between w-full px-8 py-3 bg-foreground text-muted">
         <div className="flex items-center gap-4 md:gap-6">
-          <Link
-            href={"/"}
-            className="cursor-pointer hover:text-primary-300"
-          ></Link>
+          <Link href={"/"} className="cursor-pointer " scroll={false}>
+            <div className="flex items-center gap-3">
+              <Image
+                src="/images/logo.svg"
+                alt="SnapHome Logo"
+                width={24}
+                height={24}
+                className="size-6"
+              />
+              <div className="text-xl font-bold">
+                SNAP
+                <span className="font-light text-primary">HOME</span>
+              </div>
+            </div>
+          </Link>
+        </div>
+        <p className="hidden text-primary-200 md:block">
+          Discover your rental apartment with our advanced search
+        </p>
+        <div className="flex items-center gap-5">
+          <Link href={"/sign-in"}>
+            <Button
+              className="flex items-center justify-between"
+              variant={"outline"}
+            >
+              Sign In
+            </Button>
+          </Link>
+          <Link href={"/sign-up"}>
+            <Button className="flex items-center justify-between">
+              Sign Up
+            </Button>
+          </Link>
         </div>
       </div>
     </div>
