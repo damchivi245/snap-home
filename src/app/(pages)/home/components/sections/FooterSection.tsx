@@ -9,7 +9,7 @@ import {
 } from "@fortawesome/free-brands-svg-icons";
 const FooterSection = () => {
   return (
-    <footer className="py-20 border-t border-gray-200">
+    <footer className="py-20 border-t border-gray-200 w-full">
       <div className="max-w-4xl px-6 mx-auto sm:px-8">
         <div className="flex flex-col items-center justify-between md:flex-row">
           <div className="mb-4">
