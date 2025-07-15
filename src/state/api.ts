@@ -17,7 +17,7 @@ export const api = createApi({
     },
   }),
   reducerPath: "api",
-  tagTypes: [],
+  tagTypes: ["Managers", "Tenants"],
   endpoints: (build) => ({
     getAuthUser: build.query<User, void>({
       queryFn: async (_, _queryApi, _extraOptions, fetchWithBQ) => {
@@ -29,9 +29,11 @@ export const api = createApi({
 
           const endpoint =
             userRole === "manager"
-              ? `manager/${user.userId}`
-              : `/tenant/${user.userId}`;
+              ? `/managers/${user.userId}`
+              : `/tenants/${user.userId}`;
           let userDetailsResponse = await fetchWithBQ(endpoint);
+          console.log("userDetailsResponse", userDetailsResponse);
+
           if (
             userDetailsResponse.error &&
             userDetailsResponse.error.status === 404
@@ -54,8 +56,45 @@ export const api = createApi({
           return { error: error.message || "Could not fetch user data" };
         }
       },
+      providesTags: (result) =>
+        result
+          ? [
+              {
+                type: result.userRole === "manager" ? "Managers" : "Tenants",
+                id: result.cognitoInfo.userId,
+              },
+            ]
+          : [],
+    }),
+
+    updateTenantSettings: build.mutation<
+      Tenant,
+      { cognitoId: string } & Partial<Tenant>
+    >({
+      query: ({ cognitoId, ...updateTenant }) => ({
+        url: `tenants/${cognitoId}`,
+        method: "PUT",
+        body: updateTenant,
+      }),
+      invalidatesTags: (result) => [{ type: "Tenants", id: result?.id }],
+    }),
+
+    updateManagerSettings: build.mutation<
+      Manager,
+      { cognitoId: string } & Partial<Manager>
+    >({
+      query: ({ cognitoId, ...updateManager }) => ({
+        url: `managers/${cognitoId}`,
+        method: "PUT",
+        body: updateManager,
+      }),
+      invalidatesTags: (result) => [{ type: "Managers", id: result?.id }],
     }),
   }),
 });
 
-export const { useGetAuthUserQuery } = api;
+export const {
+  useGetAuthUserQuery,
+  useUpdateTenantSettingsMutation,
+  useUpdateManagerSettingsMutation,
+} = api;

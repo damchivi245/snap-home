@@ -13,27 +13,34 @@ const HomeLayoutWrapper = ({ children }: { children: ReactNode }) => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    if (authUser) {
-      const userRole = authUser.userRole.toLowerCase();
+    if (authLoading) return;
 
-      const isCorrectPath =
-        (userRole === "manager" && pathname.startsWith("/search")) ||
-        (userRole === "manager" && pathname === "/");
-
-      if (isCorrectPath) {
-        router.push("/mangers/properties", { scroll: false });
-      } else {
-        setIsLoading(false);
-      }
+    // ❌ Không có authUser → chuyển hướng về đăng nhập
+    if (!authUser) {
+      router.push("/signin");
+      return;
     }
-  }, [authUser, pathname, router]);
+
+    const userRole = authUser.userRole.toLowerCase();
+
+    // ❌ Nếu manager vào sai path → chuyển hướng về managers/properties
+    const isIncorrectManagerPath =
+      userRole === "manager" &&
+      (pathname.startsWith("/search") || pathname === "/");
+
+    if (isIncorrectManagerPath) {
+      router.push("/managers/properties", { scroll: false });
+    } else {
+      setIsLoading(false);
+    }
+  }, [authUser, authLoading, pathname, router]);
 
   if (isLoading || authLoading) return <>Loading...</>;
 
   return (
     <div className="flex flex-col items-center w-full">
       <Navbar />
-      <main className={`size-full flex flex-col pt-[55px]`}>{children}</main>
+      <main className="size-full flex flex-col pt-[55px]">{children}</main>
       <FooterSection />
     </div>
   );
