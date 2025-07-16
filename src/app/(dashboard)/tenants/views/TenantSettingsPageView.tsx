@@ -15,8 +15,8 @@ const TenantSettingsPageView = () => {
     return <>Loading...</>;
   }
   const initialData = {
-    name: authUser?.userInfo.name,
-    email: authUser?.userInfo.email,
+    name: authUser?.userInfo.name || "Unknown",
+    email: authUser?.userInfo.email || "Unknown",
     phoneNumber: authUser?.userInfo.phoneNumber,
   };
 

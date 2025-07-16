@@ -65,8 +65,8 @@ const Navbar = () => {
               onClick={() =>
                 router.push(
                   authUser.userRole?.toLowerCase() === "manager"
-                    ? "/manager/new-property"
-                    : "search"
+                    ? "/managers/new-property"
+                    : "/search"
                 )
               }
             >
@@ -105,12 +105,12 @@ const Navbar = () => {
                 <DropdownMenuTrigger className="flex items-center gap-2 focus:outline-none">
                   <Avatar>
                     <AvatarImage src={authUser.userInfo?.image} />
-                    <AvatarFallback>
+                    <AvatarFallback className="text-primary">
                       {authUser.userRole?.[0].toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
                   <p className="text-primary-300 hidden md:block">
-                    {authUser.userInfo?.name}
+                    {authUser.userInfo?.name || "Unknown"}
                   </p>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="bg-white text-primary">

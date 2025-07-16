@@ -111,7 +111,7 @@ const components = {
             isRequired
           >
             <Radio value="tenant">Tenant</Radio>
-            <Radio value="manager">manager</Radio>
+            <Radio value="manager">Manager</Radio>
           </RadioGroupField>
         </>
       );

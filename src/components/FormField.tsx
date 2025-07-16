@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import ReactSelect from "react-select";
 import React from "react";
 import {
   ControllerRenderProps,
@@ -45,7 +47,8 @@ interface FormFieldProps {
     | "switch"
     | "password"
     | "file"
-    | "multi-input";
+    | "multi-input"
+    | "multi-select";
   placeholder?: string;
   options?: { value: string; label: string }[];
   accept?: string;
@@ -160,6 +163,33 @@ export const CustomFormField: React.FC<FormFieldProps> = ({
             inputClassName={inputClassName}
           />
         );
+      case "multi-select":
+        return (
+          <FormField
+            control={control}
+            name={name}
+            render={({ field }) => (
+              <FormItem>
+                <FormControl>
+                  <ReactSelect
+                    isMulti
+                    options={options}
+                    value={options?.filter((opt) =>
+                      field.value?.includes(opt.value)
+                    )}
+                    onChange={(selected) =>
+                      field.onChange(selected.map((s) => s.value))
+                    }
+                    className="react-select-container"
+                    classNamePrefix="react-select"
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        );
+
       default:
         return (
           <Input

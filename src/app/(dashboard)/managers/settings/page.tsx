@@ -1,5 +1,5 @@
 import React from "react";
-import ManagerSettingsPageView from "./ManagerSettingsPageView";
+import ManagerSettingsPageView from "../views/ManagerSettingsPageView";
 
 const page = () => {
   return <ManagerSettingsPageView />;

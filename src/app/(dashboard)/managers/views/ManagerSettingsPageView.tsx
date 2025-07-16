@@ -9,15 +9,15 @@ import React from "react";
 
 const ManagerSettingsPageView = () => {
   const { data: authUser, isLoading } = useGetAuthUserQuery();
-
+  console.log("authUser", authUser);
   const [updateManager] = useUpdateManagerSettingsMutation();
 
   if (isLoading) {
     return <>Loading...</>;
   }
   const initialData = {
-    name: authUser?.userInfo.name,
-    email: authUser?.userInfo.email,
+    name: authUser?.userInfo.name || "Unknown",
+    email: authUser?.userInfo.email || "Unknown",
     phoneNumber: authUser?.userInfo.phoneNumber,
   };
 
