@@ -27,8 +27,8 @@ Amplify.configure({
 const formFields = {
   signIn: {
     username: {
-      placeholder: "Enter your mail",
-      label: "Email",
+      placeholder: "Enter your username",
+      label: "Username",
       isRequired: true,
     },
     password: {

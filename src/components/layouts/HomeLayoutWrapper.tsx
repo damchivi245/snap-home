@@ -15,15 +15,9 @@ const HomeLayoutWrapper = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     if (authLoading) return;
 
-    // ❌ Không có authUser → chuyển hướng về đăng nhập
-    if (!authUser) {
-      router.push("/signin");
-      return;
-    }
+    const userRole = authUser?.userRole.toLowerCase();
 
-    const userRole = authUser.userRole.toLowerCase();
-
-    // ❌ Nếu manager vào sai path → chuyển hướng về managers/properties
+    // Nếu manager vào sai path → chuyển hướng về managers/properties
     const isIncorrectManagerPath =
       userRole === "manager" &&
       (pathname.startsWith("/search") || pathname === "/");
