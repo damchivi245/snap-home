@@ -31,7 +31,7 @@ const ContactSection = ({ onOpenModal }: ContactWidgetProps) => {
         </div>
       </div>
       <Button
-        className="w-full bg-primary-700 text-white hover:bg-primary-600"
+        className="w-full bg-primary hover:bg-primary-500"
         onClick={handleButtonClick}
       >
         {authUser ? "Submit Application" : "Sign In to Apply"}
