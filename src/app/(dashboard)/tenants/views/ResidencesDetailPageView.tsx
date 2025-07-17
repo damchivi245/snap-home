@@ -27,6 +27,7 @@ import {
   MapPin,
   User,
 } from "lucide-react";
+import Image from "next/image";
 import { useParams } from "next/navigation";
 import React from "react";
 
@@ -86,7 +87,14 @@ const ResidenceCard = ({
     <div className="bg-white rounded-xl shadow-md overflow-hidden p-6 flex-1 flex flex-col justify-between">
       {/* Header */}
       <div className="flex gap-5">
-        <div className="w-64 h-32 object-cover bg-slate-500 rounded-xl"></div>
+        <Image
+          src={property.photoUrls[0]}
+          alt={property.name}
+          width={200}
+          height={200}
+          className="w-64 size-32 object-cover rounded-lg"
+          rounded-xl
+        />
 
         <div className="flex flex-col justify-between">
           <div>
