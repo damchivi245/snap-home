@@ -1,4 +1,3 @@
-import { useGetPropertyQuery } from "@/state/api";
 import { Compass, MapPin } from "lucide-react";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
@@ -6,12 +5,11 @@ import React, { useEffect, useRef } from "react";
 
 mapboxgl.accessToken = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN as string;
 
-const PropertyLocationSection = ({ propertyId }: PropertyDetailsProps) => {
-  const {
-    data: property,
-    isError,
-    isLoading,
-  } = useGetPropertyQuery(propertyId);
+const PropertyLocationSection = ({
+  property,
+  isLoading,
+  isError,
+}: PropertySectionProps) => {
   const mapContainerRef = useRef(null);
 
   useEffect(() => {
@@ -52,26 +50,30 @@ const PropertyLocationSection = ({ propertyId }: PropertyDetailsProps) => {
       <h3 className="text-xl font-semibold text-primary-800 dark:text-primary-100">
         Map and Location
       </h3>
-      <div className="flex justify-between items-center text-sm text-primary-500 mt-2">
-        <div className="flex items-center text-gray-500">
-          <MapPin className="w-4 h-4 mr-1 text-gray-700" />
-          Property Address:
-          <span className="ml-2 font-semibold text-gray-700">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center text-sm text-primary-500 mt-2 w-full">
+        <div className="flex items-center flex-col md:flex-row text-gray-500">
+          <div className="flex gap-1 items-center">
+            <MapPin className="w-4 h-4 mr-1 text-gray-700" />
+            <span>Property Address:</span>
+          </div>
+          <span className="ml-0 md:ml-2 font-semibold text-gray-700 text-center md:text-left">
             {property.location?.address || "Address not available"}
           </span>
         </div>
+
         <a
           href={`https://maps.google.com/?q=${encodeURIComponent(
             property.location?.address || ""
           )}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex justify-between items-center hover:underline gap-2 text-primary-600"
+          className="flex justify-center md:justify-between items-center hover:underline gap-2 text-primary-600 mt-2 md:mt-0"
         >
           <Compass className="w-5 h-5" />
           Get Directions
         </a>
       </div>
+
       <div
         className="relative mt-4 h-[300px] rounded-lg overflow-hidden"
         ref={mapContainerRef}

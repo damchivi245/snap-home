@@ -2,19 +2,16 @@
 
 import { useGetAuthUserQuery } from "@/state/api";
 import { usePathname, useRouter } from "next/navigation";
-import React, { ReactNode, useEffect, useState } from "react";
+import React, { ReactNode, useEffect } from "react";
 import Navbar from "../Navbar";
 import FooterSection from "@/app/(pages)/home/components/sections/FooterSection";
 
 const HomeLayoutWrapper = ({ children }: { children: ReactNode }) => {
-  const { data: authUser, isLoading: authLoading } = useGetAuthUserQuery();
+  const { data: authUser } = useGetAuthUserQuery();
   const router = useRouter();
   const pathname = usePathname();
-  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    if (authLoading) return;
-
     const userRole = authUser?.userRole.toLowerCase();
 
     // Nếu manager vào sai path → chuyển hướng về managers/properties
@@ -24,12 +21,8 @@ const HomeLayoutWrapper = ({ children }: { children: ReactNode }) => {
 
     if (isIncorrectManagerPath) {
       router.push("/managers/properties", { scroll: false });
-    } else {
-      setIsLoading(false);
     }
-  }, [authUser, authLoading, pathname, router]);
-
-  if (isLoading || authLoading) return <>Loading...</>;
+  }, [authUser, pathname, router]);
 
   return (
     <div className="flex flex-col items-center w-full">

@@ -74,7 +74,7 @@ const ApplicationsPageView = () => {
                   application={application}
                   userType="manager"
                 >
-                  <div className="flex justify-between gap-5 w-full pb-4 px-4">
+                  <div className="flex flex-col md:flex-row justify-between gap-5 w-full pb-4 px-4">
                     {/* Colored Section Status */}
                     <div
                       className={`p-4 text-green-700 grow ${
@@ -86,36 +86,40 @@ const ApplicationsPageView = () => {
                       }`}
                     >
                       <div className="flex flex-wrap items-center">
-                        <File className="w-5 h-5 mr-2 flex-shrink-0" />
-                        <span className="mr-2">
-                          Application submitted on{" "}
-                          {new Date(
-                            application.applicationDate
-                          ).toLocaleDateString()}
-                          .
-                        </span>
-                        <CircleCheckBig className="w-5 h-5 mr-2 flex-shrink-0" />
-                        <span
-                          className={`font-semibold ${
-                            application.status === "Approved"
-                              ? "text-green-800"
-                              : application.status === "Denied"
-                              ? "text-red-800"
-                              : "text-yellow-800"
-                          }`}
-                        >
-                          {application.status === "Approved" &&
-                            "This application has been approved."}
-                          {application.status === "Denied" &&
-                            "This application has been denied."}
-                          {application.status === "Pending" &&
-                            "This application is pending review."}
-                        </span>
+                        <div className="flex items-center gap-1">
+                          <File className="w-5 h-5 mr-2 flex-shrink-0" />
+                          <span className="mr-2">
+                            Application submitted on{" "}
+                            {new Date(
+                              application.applicationDate
+                            ).toLocaleDateString()}
+                            .
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <CircleCheckBig className="w-5 h-5 mr-2 flex-shrink-0" />
+                          <span
+                            className={`font-semibold ${
+                              application.status === "Approved"
+                                ? "text-green-800"
+                                : application.status === "Denied"
+                                ? "text-red-800"
+                                : "text-yellow-800"
+                            }`}
+                          >
+                            {application.status === "Approved" &&
+                              "This application has been approved."}
+                            {application.status === "Denied" &&
+                              "This application has been denied."}
+                            {application.status === "Pending" &&
+                              "This application is pending review."}
+                          </span>
+                        </div>
                       </div>
                     </div>
 
                     {/* Right Buttons */}
-                    <div className="flex gap-2">
+                    <div className="flex flex-col md:flex-row gap-2">
                       <Link
                         href={`/managers/properties/${application.property.id}`}
                         className={`bg-white border border-gray-300 text-gray-700 py-2 px-4 

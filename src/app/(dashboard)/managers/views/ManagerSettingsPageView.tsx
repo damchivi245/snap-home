@@ -9,7 +9,6 @@ import React from "react";
 
 const ManagerSettingsPageView = () => {
   const { data: authUser, isLoading } = useGetAuthUserQuery();
-  console.log("authUser", authUser);
   const [updateManager] = useUpdateManagerSettingsMutation();
 
   if (isLoading) {

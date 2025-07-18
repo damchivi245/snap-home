@@ -8,7 +8,6 @@ import { debounce } from "lodash";
 import { cleanParams, cn, formatEnumString } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Search } from "lucide-react";
 import { AmenityIcons, PropertyTypeIcons } from "@/lib/constants";
 import { Slider } from "@/components/ui/slider";
 import {
@@ -26,6 +25,7 @@ const FiltersFull = () => {
   const pathname = usePathname();
   const filters = useAppSelector((state) => state.global.filters);
   const [localFilters, setLocalFilters] = useState(initialState.filters);
+
   const isFiltersFullOpen = useAppSelector(
     (state) => state.global.isFiltersFullOpen
   );
@@ -64,27 +64,29 @@ const FiltersFull = () => {
     }));
   };
 
-  const handleLocationSearch = async () => {
-    try {
-      const response = await fetch(
-        `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(
-          localFilters.location
-        )}.json?language=vi&access_token=${
-          process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN
-        }&fuzzyMatch=true`
-      );
-      const data = await response.json();
-      if (data.features && data.features.length > 0) {
-        const [lng, lat] = data.features[0].center;
-        setLocalFilters((prev) => ({
-          ...prev,
-          coordinates: [lng, lat],
-        }));
-      }
-    } catch (err) {
-      console.error("Error search location:", err);
-    }
-  };
+  // const handleLocationSearch = async () => {
+  //   try {
+  //     const trimmedQuery = filters.location.trim().normalize("NFC");
+
+  //     const response = await fetch(
+  //       `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(
+  //         trimmedQuery
+  //       )}.json?language=vi&fuzzyMatch=true&country=VN&access_token=${
+  //         process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN
+  //       }&fuzzyMatch=true`
+  //     );
+  //     const data = await response.json();
+  //     if (data.features && data.features.length > 0) {
+  //       const [lng, lat] = data.features[0].center;
+  //       setLocalFilters((prev) => ({
+  //         ...prev,
+  //         coordinates: [lng, lat],
+  //       }));
+  //     }
+  //   } catch (err) {
+  //     console.error("Error search location:", err);
+  //   }
+  // };
 
   if (!isFiltersFullOpen) return null;
 
@@ -106,12 +108,12 @@ const FiltersFull = () => {
               }
               className="rounded-l-xl rounded-r-none border-r-0"
             />
-            <Button
+            {/* <Button
               onClick={handleLocationSearch}
               className="rounded-r-xl rounded-l-none border-l-none border-black shadow-none border hover:bg-primary-700 hover:text-primary-50"
             >
               <Search className="w-4 h-4" />
-            </Button>
+            </Button> */}
           </div>
         </div>
 
@@ -280,10 +282,7 @@ const FiltersFull = () => {
 
         {/* Apply and Reset buttons */}
         <div className="flex gap-4 mt-6">
-          <Button
-            onClick={handleSubmit}
-            className="flex-1 bg-primary-700 text-white rounded-xl"
-          >
+          <Button onClick={handleSubmit} className="flex-1 rounded-xl">
             APPLY
           </Button>
           <Button

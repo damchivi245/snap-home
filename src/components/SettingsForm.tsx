@@ -11,7 +11,6 @@ const SettingsForm = ({
   onSubmit,
   userType,
 }: SettingsFormProps) => {
-  console.log("initialData", initialData);
   const [editMode, setIsEditMode] = useState(false);
   const form = useForm<SettingsFormData>({
     resolver: zodResolver(settingsSchema),

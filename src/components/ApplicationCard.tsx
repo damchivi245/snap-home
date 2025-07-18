@@ -96,7 +96,7 @@ const ApplicationCard = ({
           <div className="flex gap-4">
             <div>
               <Image
-                src="/landing-i1.png"
+                src="/images/landing-i1.png"
                 alt={contactPerson.name}
                 width={40}
                 height={40}

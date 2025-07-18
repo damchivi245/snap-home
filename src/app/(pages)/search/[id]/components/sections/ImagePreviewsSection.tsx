@@ -16,7 +16,7 @@ const ImagePreviewsSection = ({ images }: ImagePreviewsProps) => {
   };
 
   return (
-    <div className="relative h-[450px] w-full">
+    <div className="relative h-[250px] md:h-[450px] w-full">
       {images.map((image, index) => (
         <div
           key={image}

@@ -140,7 +140,7 @@ const Auth = ({ children }: { children: ReactNode }) => {
 
   const isAuthPage = pathname.match(/^\/(signin|signup)$/);
   const isDashboardPage =
-    pathname.startsWith("/manager") || pathname.startsWith("/tenants");
+    pathname.startsWith("/managers") || pathname.startsWith("/tenants");
 
   useEffect(() => {
     if (user && isAuthPage) {

@@ -10,6 +10,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import React from "react";
 import { Resolver, useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
+import imageCompression from "browser-image-compression";
 
 const AddNewPropertyPageView = () => {
   const [createProperty] = useCreatePropertyMutation();
@@ -45,18 +46,26 @@ const AddNewPropertyPageView = () => {
     }
 
     const formData = new FormData();
-    Object.entries(data).forEach(([key, value]) => {
+
+    for (const [key, value] of Object.entries(data)) {
       if (key === "photoUrls") {
         const files = value as File[];
-        files.forEach((file: File) => {
-          formData.append("photos", file);
-        });
+
+        // Nén từng file trước khi append
+        for (const file of files) {
+          const compressedFile = await imageCompression(file, {
+            maxSizeMB: 1,
+            maxWidthOrHeight: 1200,
+            useWebWorker: true,
+          });
+          formData.append("photos", compressedFile, compressedFile.name);
+        }
       } else if (Array.isArray(value)) {
         formData.append(key, JSON.stringify(value));
       } else {
         formData.append(key, String(value));
       }
-    });
+    }
 
     formData.append("managerCognitoId", authUser.cognitoInfo.userId);
 

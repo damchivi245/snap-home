@@ -135,6 +135,12 @@ declare global {
     userInfo: Tenant | Manager;
     userRole: JsonObject | JsonPrimitive | JsonArray;
   }
+
+  interface PropertySectionProps {
+    property: Property;
+    isLoading: boolean;
+    isError: boolean;
+  }
 }
 
 export {};
