@@ -1,34 +1,46 @@
+"use client";
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { AmenityIcons, HighlightIcons } from "@/lib/constants";
+import { AmenityIcons, HighlightIcons } from "@/lib/constants"; // Import from new constants file
+import { HelpCircle, Car, PawPrint } from "lucide-react";
+
+import { Separator } from "@/components/ui/separator";
 import { formatEnumString } from "@/lib/utils";
-import { HelpCircle } from "lucide-react";
-import React from "react";
 
 const PropertyDetailsSection = ({
   property,
   isLoading,
   isError,
 }: PropertySectionProps) => {
-  if (isLoading) return <>Loading...</>;
+  if (isLoading)
+    return (
+      <div className="text-center py-8 text-muted-foreground">Đang tải...</div>
+    );
   if (isError || !property) {
-    return <>Property not Found</>;
+    return (
+      <div className="text-center py-8 text-destructive">
+        Không tìm thấy bất động sản hoặc có lỗi xảy ra.
+      </div>
+    );
   }
 
   return (
-    <div className="mb-6">
+    <div className="bg-card border border-border rounded-xl shadow-md p-6">
       {/* Amenities */}
-      <div>
-        <h2 className="text-xl font-semibold my-3">Property Amenities</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+      <div className="mb-8">
+        <h2 className="text-xl font-bold text-foreground mb-4">
+          Bao gồm các tiện ích
+        </h2>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
           {property.amenities.map((amenity: AmenityEnum) => {
-            const Icon = AmenityIcons[amenity as AmenityEnum] || HelpCircle;
+            const Icon = AmenityIcons[amenity] || HelpCircle;
             return (
               <div
                 key={amenity}
-                className="flex flex-col items-center border rounded-xl py-8 px-4"
+                className="flex flex-col items-center justify-center p-4 bg-accent/30 rounded-lg border border-border text-center"
               >
-                <Icon className="w-8 h-8 mb-2 text-gray-700" />
-                <span className="text-sm text-center text-gray-700">
+                <Icon className="w-6 h-6 mb-2 text-primary" />
+                <span className="text-sm font-medium text-foreground">
                   {formatEnumString(amenity)}
                 </span>
               </div>
@@ -37,22 +49,21 @@ const PropertyDetailsSection = ({
         </div>
       </div>
 
+      <Separator className="my-6 bg-border" />
+
       {/* Highlights */}
-      <div className="mt-12 mb-16">
-        <h3 className="text-xl font-semibold text-primary-800 dark:text-primary-100">
-          Highlights
-        </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 mt-4 w-full">
+      <div className="mb-8">
+        <h2 className="text-xl font-bold text-foreground mb-4">Điểm nổi bật</h2>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
           {property.highlights.map((highlight: HighlightEnum) => {
-            const Icon =
-              HighlightIcons[highlight as HighlightEnum] || HelpCircle;
+            const Icon = HighlightIcons[highlight] || HelpCircle;
             return (
               <div
                 key={highlight}
-                className="flex flex-col items-center border rounded-xl py-8 px-4"
+                className="flex flex-col items-center justify-center p-4 bg-accent/30 rounded-lg border border-border text-center"
               >
-                <Icon className="w-8 h-8 mb-2 text-primary-600 dark:text-primary-300" />
-                <span className="text-sm text-center text-primary-600 dark:text-primary-300">
+                <Icon className="w-6 h-6 mb-2 text-primary" />
+                <span className="text-sm font-medium text-foreground">
                   {formatEnumString(highlight)}
                 </span>
               </div>
@@ -61,53 +72,95 @@ const PropertyDetailsSection = ({
         </div>
       </div>
 
+      <Separator className="my-6 bg-border" />
+
       {/* Tabs Section */}
       <div>
-        <h3 className="text-xl font-semibold text-primary-800 dark:text-primary-100 mb-5">
-          Fees and Policies
-        </h3>
-        <p className="text-sm text-primary-600 dark:text-primary-300 mt-2">
-          The fees below are based on community-supplied data and may exclude
-          additional fees and utilities.
+        <h2 className="text-xl font-bold text-foreground mb-4">
+          Phí và Chính sách
+        </h2>
+        <p className="text-sm text-muted-foreground mb-6">
+          Các khoản phí dưới đây dựa trên dữ liệu do cộng đồng cung cấp và có
+          thể không bao gồm các khoản phí và tiện ích bổ sung.
         </p>
-        <Tabs defaultValue="required-fees" className="mt-8">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="required-fees">Required Fees</TabsTrigger>
-            <TabsTrigger value="pets">Pets</TabsTrigger>
-            <TabsTrigger value="parking">Parking</TabsTrigger>
+        <Tabs defaultValue="required-fees" className="w-full">
+          <TabsList className="grid w-full grid-cols-3 bg-accent/50 border border-border rounded-lg p-1">
+            <TabsTrigger
+              value="required-fees"
+              className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-sm data-[state=active]:border-primary/20 text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Phí bắt buộc
+            </TabsTrigger>
+            <TabsTrigger
+              value="pets"
+              className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-sm data-[state=active]:border-primary/20 text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Thú cưng
+            </TabsTrigger>
+            <TabsTrigger
+              value="parking"
+              className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-sm data-[state=active]:border-primary/20 text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Đậu xe
+            </TabsTrigger>
           </TabsList>
-          <TabsContent value="required-fees" className="w-1/3">
-            <p className="font-semibold mt-5 mb-2">One time move in fees</p>
-            <hr />
-            <div className="flex justify-between py-2 bg-secondary-50">
-              <span className="text-primary-700 font-medium">
-                Application Fee
-              </span>
-              <span className="text-primary-700">
-                ${property.applicationFee}
-              </span>
-            </div>
-            <hr />
-            <div className="flex justify-between py-2 bg-secondary-50">
-              <span className="text-primary-700 font-medium">
-                Security Deposit
-              </span>
-              <span className="text-primary-700">
-                ${property.securityDeposit}
-              </span>
-            </div>
-            <hr />
-          </TabsContent>
-          <TabsContent value="pets">
-            <p className="font-semibold mt-5 mb-2">
-              Pets are {property.isPetsAllowed ? "allowed" : "not allowed"}
+          <TabsContent
+            value="required-fees"
+            className="mt-6 bg-accent/20 border border-border rounded-lg p-4"
+          >
+            <p className="font-semibold text-foreground mb-3">
+              Phí chuyển vào một lần
             </p>
+            <div className="space-y-2">
+              <div className="flex justify-between py-2 border-b border-border-foreground/20 last:border-b-0">
+                <span className="text-muted-foreground">Phí đăng ký</span>
+                <span className="font-medium text-foreground">
+                  {property.applicationFee.toLocaleString("vi-VN")}₫
+                </span>
+              </div>
+              <div className="flex justify-between py-2 border-b border-border-foreground/20 last:border-b-0">
+                <span className="text-muted-foreground">Tiền đặt cọc</span>
+                <span className="font-medium text-foreground">
+                  {property.securityDeposit.toLocaleString("vi-VN")}₫
+                </span>
+              </div>
+            </div>
           </TabsContent>
-          <TabsContent value="parking">
-            <p className="font-semibold mt-5 mb-2">
-              Parking is{" "}
-              {property.isParkingIncluded ? "included" : "not included"}
-            </p>
+          <TabsContent
+            value="pets"
+            className="mt-6 bg-accent/20 border border-border rounded-lg p-4"
+          >
+            <div className="flex items-center gap-3 mb-3">
+              <PawPrint className="w-5 h-5 text-primary" />
+              <p className="font-semibold text-foreground">
+                Thú cưng{" "}
+                {property.isPetsAllowed ? "được phép" : "không được phép"}
+              </p>
+            </div>
+            {!property.isPetsAllowed && (
+              <p className="text-sm text-muted-foreground">
+                Vui lòng liên hệ quản lý để biết thêm chi tiết về chính sách thú
+                cưng.
+              </p>
+            )}
+          </TabsContent>
+          <TabsContent
+            value="parking"
+            className="mt-6 bg-accent/20 border border-border rounded-lg p-4"
+          >
+            <div className="flex items-center gap-3 mb-3">
+              <Car className="w-5 h-5 text-primary" />
+              <p className="font-semibold text-foreground">
+                Chỗ đậu xe{" "}
+                {property.isParkingIncluded ? "đã bao gồm" : "không bao gồm"}
+              </p>
+            </div>
+            {!property.isParkingIncluded && (
+              <p className="text-sm text-muted-foreground">
+                Có thể có phí đậu xe riêng. Vui lòng liên hệ quản lý để biết
+                thêm chi tiết.
+              </p>
+            )}
           </TabsContent>
         </Tabs>
       </div>

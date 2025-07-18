@@ -1,77 +1,116 @@
-import { MapPin, Star } from "lucide-react";
-import React from "react";
+"use client";
+
+import {
+  MapPin,
+  Star,
+  CheckCircle2,
+  BedIcon,
+  BathIcon,
+  CoinsIcon,
+} from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
 
 const PropertyOverviewSection = ({
   property,
   isLoading,
   isError,
 }: PropertySectionProps) => {
-  if (isLoading) return <>Loading...</>;
+  if (isLoading)
+    return (
+      <div className="text-center py-8 text-muted-foreground">Đang tải...</div>
+    );
   if (isError || !property) {
-    return <>Property not Found</>;
+    return (
+      <div className="text-center py-8 text-destructive">
+        Không tìm thấy bất động sản hoặc có lỗi xảy ra.
+      </div>
+    );
   }
 
   return (
-    <div>
+    <div className="bg-card border border-border rounded-xl shadow-md p-6">
       {/* Header */}
-      <div className="mb-4">
-        <div className="text-sm text-black mb-1">
+      <div className="mb-6">
+        <div className="text-sm text-muted-foreground mb-1">
           {property.location?.country} / {property.location?.state} /{" "}
-          <span className="font-semibold text-gray-600">
+          <span className="font-semibold text-foreground">
             {property.location?.city}
           </span>
-          <h1 className="text-3xl font-bold my-5">{property.name}</h1>
         </div>
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center">
-          <span className="flex items-center text-gray-500">
-            <MapPin className="w-4 h-4 mr-1 text-gray-700" />
-            {property.location?.city}, {property.location?.state},{" "}
-            {property.location?.country}
+        <h1 className="text-3xl sm:text-4xl font-bold text-foreground my-4">
+          {property.name}
+        </h1>
+
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+          <span className="flex items-center text-muted-foreground text-sm">
+            <MapPin className="w-4 h-4 mr-2 text-primary" />
+            {property.location?.address}, {property.location?.city},{" "}
+            {property.location?.state}, {property.location?.country}
           </span>
-          <div className="flex justify-between items-center gap-3">
-            <span className="flex items-center text-yellow-500">
+          <div className="flex items-center gap-4">
+            <span className="flex items-center text-primary">
               <Star className="w-4 h-4 mr-1 fill-current" />
-              {property.averageRating.toFixed(1)} ({property.numberOfReviews}{" "}
-              Reviews)
+              <span className="font-semibold">
+                {property.averageRating.toFixed(1)}
+              </span>{" "}
+              <span className="text-muted-foreground ml-1">
+                ({property.numberOfReviews} đánh giá)
+              </span>
             </span>
-            <span className="text-green-600">Verified Listing</span>
+            <Badge className="bg-green-100 text-green-800 border border-green-200">
+              <CheckCircle2 className="w-3 h-3 mr-1" />
+              Đã xác minh
+            </Badge>
           </div>
         </div>
       </div>
+
+      <Separator className="my-6 bg-border" />
 
       {/* Details */}
-      <div className="border border-primary-200 rounded-xl p-6 mb-6">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 px-5 w-full">
-          <div>
-            <div className="text-sm text-gray-500">Monthly Rent</div>
-            <div className="font-semibold">
-              ${property.pricePerMonth.toLocaleString()}
-            </div>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div className="flex flex-col items-center">
+          <CoinsIcon />
+          <div className="text-sm text-muted-foreground mb-1">
+            Tiền thuê hàng tháng
           </div>
-
-          <div>
-            <div className="text-sm text-gray-500">Bedrooms</div>
-            <div className="font-semibold">{property.beds} bd</div>
+          <div className="font-bold text-lg text-foreground">
+            {property.pricePerMonth.toLocaleString("vi-VN")}₫
           </div>
-
-          <div>
-            <div className="text-sm text-gray-500">Bathrooms</div>
-            <div className="font-semibold">{property.baths} ba</div>
+        </div>
+        <div className="flex flex-col items-center">
+          <BedIcon />
+          <div className="text-sm text-muted-foreground mb-1">Phòng ngủ</div>
+          <div className="font-bold text-lg text-foreground">
+            {property.beds}
           </div>
-
-          <div>
-            <div className="text-sm text-gray-500">Square Feet</div>
-            <div className="font-semibold">
-              {property.squareFeet.toLocaleString()} sq ft
-            </div>
+        </div>
+        <div className="flex flex-col items-center">
+          <BathIcon />
+          <div className="text-sm text-muted-foreground mb-1">Phòng tắm</div>
+          <div className="font-bold text-lg text-foreground">
+            {property.baths}
+          </div>
+        </div>
+        <div>
+          <div className="text-sm text-muted-foreground mb-1">Diện tích</div>
+          <div className="font-bold text-lg text-foreground">
+            {property.squareFeet.toLocaleString("vi-VN")} m²
           </div>
         </div>
       </div>
 
+      <Separator className="my-6 bg-border" />
+
       {/* Summary */}
-      <div className="my-16">
-        <h2 className="text-xl font-semibold mb-5">About {property.name}</h2>
-        <p className="text-gray-500 leading-7">{property.description}</p>
+      <div className="mt-8">
+        <h2 className="text-xl font-bold text-foreground mb-4">
+          Giới thiệu về {property.name}
+        </h2>
+        <p className="text-muted-foreground leading-relaxed">
+          {property.description}
+        </p>
       </div>
     </div>
   );

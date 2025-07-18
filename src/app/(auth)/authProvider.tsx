@@ -13,6 +13,7 @@ import {
 } from "@aws-amplify/ui-react";
 import "@aws-amplify/ui-react/styles.css";
 import { usePathname, useRouter } from "next/navigation";
+import Link from "next/link";
 
 Amplify.configure({
   Auth: {
@@ -70,11 +71,10 @@ const components = {
     return (
       <View className="mt-4 mb-7">
         <Heading level={3} className="!text-2xl !font-bold">
-          SNAP<span className="text-primary font-light ">HOME</span>
+          <Link href={"/home"}>
+            SNAP<span className="text-primary font-light ">HOME</span>
+          </Link>
         </Heading>
-        <p className="text-muted-foreground mt-2 ">
-          <span className="font-bold">Welcome!</span> Please sign in to continue
-        </p>
       </View>
     );
   },
@@ -83,12 +83,12 @@ const components = {
       const { toSignUp } = useAuthenticator();
       return (
         <View className="text-center mt-4">
-          <p className="text-muted-foreground">Don&apos;t have an account? </p>
+          <p className="text-muted-foreground">Chưa có tài khoản? </p>
           <button
             onClick={toSignUp}
             className="text-primary hover:underline bg-transparent border-none p-0"
           >
-            Sign up here
+            Đăng ký tại đây
           </button>
         </View>
       );
@@ -110,8 +110,8 @@ const components = {
             hasError={!!validationErrors?.["custom:role"]}
             isRequired
           >
-            <Radio value="tenant">Tenant</Radio>
-            <Radio value="manager">Manager</Radio>
+            <Radio value="tenant">Khách thuê</Radio>
+            <Radio value="manager">Người cho thuê</Radio>
           </RadioGroupField>
         </>
       );
@@ -120,12 +120,11 @@ const components = {
       const { toSignIn } = useAuthenticator();
       return (
         <View className="text-center mt-4">
-          <p className="text-muted-foreground">Don&apos;t have an account? </p>
           <button
             onClick={toSignIn}
             className="text-primary hover:underline bg-transparent border-none p-0"
           >
-            Already have an account?
+            Bạn đã có tài khoản?
           </button>
         </View>
       );

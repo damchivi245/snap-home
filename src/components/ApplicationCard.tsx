@@ -1,6 +1,51 @@
-import { Mail, MapPin, PhoneCall } from "lucide-react";
+"use client";
+
+import type React from "react";
+
+import {
+  Mail,
+  MapPin,
+  PhoneCall,
+  Calendar,
+  DollarSign,
+  User,
+  Building,
+  Clock,
+} from "lucide-react";
 import Image from "next/image";
-import React, { useState } from "react";
+import { useState } from "react";
+
+interface ApplicationCardProps {
+  application: {
+    property: {
+      name: string;
+      photoUrls?: string[];
+      location: {
+        city: string;
+        country: string;
+      };
+      pricePerMonth: number;
+    };
+    status: "Approved" | "Denied" | "Pending";
+    lease?: {
+      startDate: string;
+      endDate: string;
+      nextPaymentDate: string;
+    };
+    tenant: {
+      name: string;
+      phoneNumber: string;
+      email: string;
+    };
+    manager: {
+      name: string;
+      phoneNumber: string;
+      email: string;
+    };
+  };
+  userType: "manager" | "renter";
+  children?: React.ReactNode;
+}
 
 const ApplicationCard = ({
   application,
@@ -8,118 +53,203 @@ const ApplicationCard = ({
   children,
 }: ApplicationCardProps) => {
   const [imgSrc, setImgSrc] = useState(
-    application.property.photoUrls?.[0] || "/placeholder.jpg"
+    application.property.photoUrls?.[0] ||
+      "/placeholder.svg?height=150&width=200"
   );
 
-  const statusColor =
-    application.status === "Approved"
-      ? "bg-green-500"
-      : application.status === "Denied"
-      ? "bg-red-500"
-      : "bg-yellow-500";
+  const getStatusConfig = (status: string) => {
+    switch (status) {
+      case "Approved":
+        return {
+          label: "Đã duyệt",
+          bgColor: "bg-green-100",
+          textColor: "text-green-800",
+          borderColor: "border-green-200",
+          iconColor: "text-green-600",
+        };
+      case "Denied":
+        return {
+          label: "Từ chối",
+          bgColor: "bg-red-100",
+          textColor: "text-red-800",
+          borderColor: "border-red-200",
+          iconColor: "text-red-600",
+        };
+      default:
+        return {
+          label: "Chờ duyệt",
+          bgColor: "bg-yellow-100",
+          textColor: "text-yellow-800",
+          borderColor: "border-yellow-200",
+          iconColor: "text-yellow-600",
+        };
+    }
+  };
 
+  const statusConfig = getStatusConfig(application.status);
   const contactPerson =
     userType === "manager" ? application.tenant : application.manager;
 
   return (
-    <div className="border rounded-xl overflow-hidden shadow-sm bg-white mb-4">
-      <div className="flex flex-col lg:flex-row  items-start lg:items-center justify-between px-6 md:px-4 py-6 gap-6 lg:gap-4">
-        {/* Property Info Section */}
-        <div className="flex flex-col lg:flex-row gap-5 w-full lg:w-auto">
-          <Image
-            src={imgSrc}
-            alt={application.property.name}
-            width={200}
-            height={150}
-            className="rounded-xl object-cover w-full lg:w-[200px] h-[150px]"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            onError={() => setImgSrc("/placeholder.jpg")}
-          />
-          <div className="flex flex-col justify-between">
-            <div>
-              <h2 className="text-xl font-bold my-2">
-                {application.property.name}
-              </h2>
-              <div className="flex items-center mb-2">
-                <MapPin className="w-5 h-5 mr-1" />
-                <span>{`${application.property.location.city}, ${application.property.location.country}`}</span>
+    <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 mb-6">
+      <div className="p-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Property Info Section */}
+          <div className="lg:col-span-5">
+            <div className="flex flex-col sm:flex-row gap-4">
+              <div className="relative overflow-hidden rounded-xl flex-shrink-0">
+                <Image
+                  src={imgSrc || "/placeholder.svg"}
+                  alt={application.property.name}
+                  width={200}
+                  height={150}
+                  className="object-cover w-full sm:w-[200px] h-[150px] hover:scale-105 transition-transform duration-300"
+                  sizes="(max-width: 768px) 100vw, 200px"
+                  onError={() =>
+                    setImgSrc("/placeholder.svg?height=150&width=200")
+                  }
+                />
+                {/* Property type badge */}
+                <div className="absolute top-3 left-3 bg-primary text-primary-foreground px-2 py-1 rounded-lg text-xs font-medium">
+                  <Building className="w-3 h-3 inline mr-1" />
+                  Bất động sản
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-between flex-1">
+                <div>
+                  <h2 className="text-xl font-bold text-foreground mb-3 line-clamp-2">
+                    {application.property.name}
+                  </h2>
+                  <div className="flex items-center text-muted-foreground mb-4">
+                    <MapPin className="w-4 h-4 mr-2 text-primary" />
+                    <span className="text-sm">
+                      {application.property.location.city},{" "}
+                      {application.property.location.country}
+                    </span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <DollarSign className="w-5 h-5 text-primary" />
+                  <span className="text-2xl font-bold text-foreground">
+                    {application.property.pricePerMonth.toLocaleString("vi-VN")}
+                    ₫
+                  </span>
+                  <span className="text-muted-foreground text-sm">/tháng</span>
+                </div>
               </div>
             </div>
-            <div className="text-xl font-semibold">
-              ${application.property.pricePerMonth}{" "}
-              <span className="text-sm font-normal">/ month</span>
-            </div>
           </div>
-        </div>
 
-        {/* Divider - visible only on desktop */}
-        <div className="hidden lg:block border-[0.5px] border-primary-200 h-48" />
-
-        {/* Status Section */}
-        <div className="flex flex-col justify-between w-full lg:basis-2/12 lg:h-48 py-2 gap-3 lg:gap-0">
-          <div>
-            <div className="flex justify-between items-center">
-              <span className="text-gray-500">Status:</span>
-              <span
-                className={`px-2 py-1 ${statusColor} text-white rounded-full text-sm`}
-              >
-                {application.status}
-              </span>
-            </div>
-            <hr className="mt-3" />
-          </div>
-          <div className="flex justify-between">
-            <span className="text-gray-500">Start Date:</span>{" "}
-            {new Date(application.lease?.startDate).toLocaleDateString()}
-          </div>
-          <div className="flex justify-between">
-            <span className="text-gray-500">End Date:</span>{" "}
-            {new Date(application.lease?.endDate).toLocaleDateString()}
-          </div>
-          <div className="flex justify-between">
-            <span className="text-gray-500">Next Payment:</span>{" "}
-            {new Date(application.lease?.nextPaymentDate).toLocaleDateString()}
-          </div>
-        </div>
-
-        {/* Divider - visible only on desktop */}
-        <div className="hidden lg:block border-[0.5px] border-primary-200 h-48" />
-
-        {/* Contact Person Section */}
-        <div className="flex flex-col justify-start gap-5 w-full lg:basis-3/12 lg:h-48 py-2">
-          <div>
-            <div className="text-lg font-semibold">
-              {userType === "manager" ? "Tenant" : "Manager"}
-            </div>
-            <hr className="mt-3" />
-          </div>
-          <div className="flex gap-4">
-            <div>
-              <Image
-                src="/images/landing-i1.png"
-                alt={contactPerson.name}
-                width={40}
-                height={40}
-                className="rounded-full mr-2 min-w-[40px] min-h-[40px]"
-              />
-            </div>
-            <div className="flex flex-col gap-2">
-              <div className="font-semibold">{contactPerson.name}</div>
-              <div className="text-sm flex items-center text-primary-600">
-                <PhoneCall className="w-5 h-5 mr-2" />
-                {contactPerson.phoneNumber}
+          {/* Status & Dates Section */}
+          <div className="lg:col-span-4">
+            <div className="bg-accent/30 rounded-xl p-4 h-full">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-sm font-medium text-muted-foreground">
+                  Trạng thái đơn
+                </span>
+                <div
+                  className={`px-3 py-1.5 rounded-full text-sm font-semibold ${statusConfig.bgColor} ${statusConfig.textColor} ${statusConfig.borderColor} border`}
+                >
+                  {statusConfig.label}
+                </div>
               </div>
-              <div className="text-sm flex items-center text-primary-600">
-                <Mail className="w-5 h-5 mr-2" />
-                {contactPerson.email}
+
+              <div className="space-y-3">
+                {application.lease && (
+                  <>
+                    <div className="flex items-center justify-between py-2 border-b border-border">
+                      <div className="flex items-center gap-2">
+                        <Calendar className="w-4 h-4 text-primary" />
+                        <span className="text-sm text-muted-foreground">
+                          Ngày bắt đầu
+                        </span>
+                      </div>
+                      <span className="text-sm font-medium text-foreground">
+                        {new Date(
+                          application.lease.startDate
+                        ).toLocaleDateString("vi-VN")}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between py-2 border-b border-border">
+                      <div className="flex items-center gap-2">
+                        <Calendar className="w-4 h-4 text-primary" />
+                        <span className="text-sm text-muted-foreground">
+                          Ngày kết thúc
+                        </span>
+                      </div>
+                      <span className="text-sm font-medium text-foreground">
+                        {new Date(application.lease.endDate).toLocaleDateString(
+                          "vi-VN"
+                        )}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between py-2">
+                      <div className="flex items-center gap-2">
+                        <Clock className="w-4 h-4 text-primary" />
+                        <span className="text-sm text-muted-foreground">
+                          Thanh toán tiếp theo
+                        </span>
+                      </div>
+                      <span className="text-sm font-medium text-foreground">
+                        {new Date(
+                          application.lease.nextPaymentDate
+                        ).toLocaleDateString("vi-VN")}
+                      </span>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Contact Person Section */}
+          <div className="lg:col-span-3">
+            <div className="bg-accent/20 rounded-xl p-4 h-full">
+              <div className="flex items-center gap-2 mb-4">
+                <User className="w-5 h-5 text-primary" />
+                <h3 className="font-semibold text-foreground">
+                  {userType === "manager" ? "Khách thuê" : "Quản lý"}
+                </h3>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <div className="relative">
+                  <User />
+                  <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-background"></div>
+                </div>
+
+                <div className="flex-1 min-w-0">
+                  <div className="font-semibold text-foreground mb-3 truncate">
+                    {contactPerson.name}
+                  </div>
+                  <div className="space-y-2">
+                    <a
+                      href={`tel:${contactPerson.phoneNumber}`}
+                      className="flex items-center gap-2 text-sm text-primary hover:text-primary-500 transition-colors group"
+                    >
+                      <PhoneCall className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                      <span className="truncate">
+                        {contactPerson.phoneNumber}
+                      </span>
+                    </a>
+                    <a
+                      href={`mailto:${contactPerson.email}`}
+                      className="flex items-center gap-2 text-sm text-primary hover:text-primary-500 transition-colors group"
+                    >
+                      <Mail className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                      <span className="truncate">{contactPerson.email}</span>
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <hr className="my-4" />
-      {children}
+      {/* Children Section */}
+      {children && <div className="border-t border-border">{children}</div>}
     </div>
   );
 };

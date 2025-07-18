@@ -138,8 +138,8 @@ declare global {
 
   interface PropertySectionProps {
     property: Property;
-    isLoading: boolean;
-    isError: boolean;
+    isLoading?: boolean;
+    isError?: boolean | undefined;
   }
 }
 
