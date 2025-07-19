@@ -75,6 +75,14 @@ const components = {
             SNAP<span className="text-primary font-light ">HOME</span>
           </Link>
         </Heading>
+        <div className="flex flex-col gap-1">
+          <p className="text-sm text-gray-500 font-bold">
+            Demo User Account: <span>user | User@123</span>
+          </p>
+          <p className="text-sm text-gray-500 font-bold">
+            Demo Manager Account: <span>user | Manager@123</span>
+          </p>
+        </div>
       </View>
     );
   },
