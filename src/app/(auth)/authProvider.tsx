@@ -14,7 +14,25 @@ import {
 import "@aws-amplify/ui-react/styles.css";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
+import { I18n } from "aws-amplify/utils";
 
+I18n.putVocabularies({
+  vi: {
+    "Sign in": "Đăng nhập",
+    "Sign up": "Đăng ký",
+    "Forgot your password?": "Quên mật khẩu?",
+    Username: "Tên đăng nhập",
+    Password: "Mật khẩu",
+    Email: "Email",
+    "Confirm Password": "Xác nhận mật khẩu",
+    "Reset your password": "Đặt lại mật khẩu",
+    "Send Code": "Gửi mã",
+    "Back to Sign In": "Quay lại đăng nhập",
+    "Create Account": "Tạo tài khoản",
+  },
+});
+
+I18n.setLanguage("vi");
 Amplify.configure({
   Auth: {
     Cognito: {
@@ -28,39 +46,39 @@ Amplify.configure({
 const formFields = {
   signIn: {
     username: {
-      placeholder: "Enter your username",
-      label: "Username",
+      placeholder: "Nhập tên đăng nhập...",
+      label: "Tên đăng nhập",
       isRequired: true,
     },
     password: {
-      placeholder: "Enter your password",
-      label: "Password",
+      placeholder: "Nhập mật khẩu...",
+      label: "Mật khẩu",
       isRequired: true,
     },
   },
   signUp: {
     username: {
       order: 1,
-      placeholder: "Choose a username",
-      label: "Username",
+      placeholder: "Nhập tên đăng nhâp...",
+      label: "Tên đăng nhập",
       isRequired: true,
     },
     email: {
       order: 2,
-      placeholder: "Enter your email address",
+      placeholder: "Nhập Email...",
       label: "Email",
       isRequired: true,
     },
     password: {
       order: 3,
-      placeholder: "Enter your password",
-      label: "Password",
+      placeholder: "Nhập mật khẩu...",
+      label: "Mật khẩu",
       isRequired: true,
     },
     confirm_password: {
       order: 4,
-      placeholder: "Confirm your password",
-      label: "Confirm Password",
+      placeholder: "Xác nhận mật khẩu...",
+      label: "Xác nhận mật khẩu",
       isRequired: true,
     },
   },
@@ -70,17 +88,23 @@ const components = {
   Header() {
     return (
       <View className="mt-4 mb-7">
-        <Heading level={3} className="!text-2xl !font-bold">
+        <Heading level={3} className="!text-2xl !font-bold !text-center">
           <Link href={"/home"}>
             SNAP<span className="text-primary font-light ">HOME</span>
           </Link>
-        </Heading>
-        <div className="flex flex-col gap-1">
-          <p className="text-sm text-gray-500 font-bold">
-            Demo User Account: <span>user | User@123</span>
+          <p className="text-lg text-gray-600">
+            {" "}
+            Nền tảng cho thuê căn hộ trực tuyến
           </p>
-          <p className="text-sm text-gray-500 font-bold">
-            Demo Manager Account: <span>user | Manager@123</span>
+        </Heading>
+        <div className="flex flex-col gap-1 mt-2">
+          <p className="text-sm ">
+            Demo User Account:{" "}
+            <span className="font-medium">user | User@123</span>
+          </p>
+          <p className="text-sm ">
+            Demo Manager Account:{" "}
+            <span className="font-medium">manager | Manager@123</span>
           </p>
         </div>
       </View>
@@ -112,7 +136,7 @@ const components = {
           <Authenticator.SignUp.FormFields />
 
           <RadioGroupField
-            legend="Role"
+            legend="Vai trò"
             name="custom:role"
             errorMessage={validationErrors?.["custom:role"]}
             hasError={!!validationErrors?.["custom:role"]}
