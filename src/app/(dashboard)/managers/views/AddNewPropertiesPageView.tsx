@@ -1,17 +1,16 @@
 "use client";
 
-import { CustomFormField } from "@/components/FormField";
 import Header from "@/components/Header";
 import { Form } from "@/components/ui/form";
-import { PropertyFormData, propertySchema } from "@/lib/schemas";
+import { type PropertyFormData, propertySchema } from "@/lib/schemas";
 import { useCreatePropertyMutation, useGetAuthUserQuery } from "@/state/api";
-import { AmenityEnum, HighlightEnum, PropertyTypeEnum } from "@/lib/constants";
 import { zodResolver } from "@hookform/resolvers/zod";
-import React from "react";
-import { Resolver, useForm } from "react-hook-form";
+import { useForm, Resolver } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import imageCompression from "browser-image-compression";
-
+import { Separator } from "@/components/ui/separator";
+import { CustomFormField } from "@/components/FormField";
+import { AmenityEnum, HighlightEnum, PropertyTypeEnum } from "@/lib/constants";
 const AddNewPropertyPageView = () => {
   const [createProperty] = useCreatePropertyMutation();
   const { data: authUser } = useGetAuthUserQuery();
@@ -46,19 +45,20 @@ const AddNewPropertyPageView = () => {
     }
 
     const formData = new FormData();
-
     for (const [key, value] of Object.entries(data)) {
       if (key === "photoUrls") {
         const files = value as File[];
-
-        // Nén từng file trước khi append
         for (const file of files) {
-          const compressedFile = await imageCompression(file, {
-            maxSizeMB: 1,
-            maxWidthOrHeight: 1200,
-            useWebWorker: true,
-          });
-          formData.append("photos", compressedFile, compressedFile.name);
+          try {
+            const compressedFile = await imageCompression(file, {
+              maxSizeMB: 1,
+              maxWidthOrHeight: 1200,
+              useWebWorker: true,
+            });
+            formData.append("photos", compressedFile, compressedFile.name);
+          } catch (error) {
+            console.error("Lỗi nén ảnh:", error);
+          }
         }
       } else if (Array.isArray(value)) {
         formData.append(key, JSON.stringify(value));
@@ -66,181 +66,192 @@ const AddNewPropertyPageView = () => {
         formData.append(key, String(value));
       }
     }
-
     formData.append("managerCognitoId", authUser.cognitoInfo.userId);
 
     try {
       await createProperty(formData).unwrap();
       form.reset();
     } catch (error) {
-      console.error("Create property failed", error);
+      console.error("Thêm bất động sản thất bại", error);
     }
   };
 
   return (
     <div className="dashboard-container">
       <Header
-        title="Add New Property"
-        subtitle="Create a new property listing with detailed information"
+        title="Thêm bất động sản mới"
+        subtitle="Tạo một danh sách bất động sản mới với thông tin chi tiết"
       />
-      <div className="bg-white rounded-xl p-6">
+      <div className="p-6 border shadow-lg bg-card border-border rounded-xl">
         <Form {...form}>
           <form
             onSubmit={form.handleSubmit(onSubmit)}
-            className="p-4 space-y-10"
+            className="p-4 space-y-8"
           >
             {/* Basic Information */}
             <div>
-              <h2 className="text-lg font-semibold mb-4">Basic Information</h2>
+              <h2 className="mb-4 text-2xl font-bold text-foreground">
+                Thông tin cơ bản
+              </h2>
               <div className="space-y-4">
-                <CustomFormField name="name" label="Property Name" />
+                <CustomFormField name="name" label="Tên bất động sản" />
                 <CustomFormField
                   name="description"
-                  label="Description"
+                  label="Mô tả"
                   type="textarea"
                 />
+                <CustomFormField
+                  name="propertyType"
+                  label="Loại bất động sản"
+                  type="select"
+                  options={Object.keys(PropertyTypeEnum).map((type) => ({
+                    value: type,
+                    label: type
+                      .replace(/_/g, " ")
+                      .toLowerCase()
+                      .replace(/\b\w/g, (char) => char.toUpperCase()),
+                  }))}
+                />
               </div>
             </div>
 
-            <hr className="my-6 border-gray-200" />
+            <Separator className="bg-border" />
 
             {/* Fees */}
-            <div className="space-y-6">
-              <h2 className="text-lg font-semibold mb-4">Fees</h2>
-              <CustomFormField
-                name="pricePerMonth"
-                label="Price per Month"
-                type="number"
-              />
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <h2 className="mb-4 text-2xl font-bold text-foreground">Phí</h2>
+              <div className="space-y-4">
                 <CustomFormField
-                  name="securityDeposit"
-                  label="Security Deposit"
+                  name="pricePerMonth"
+                  label="Giá thuê mỗi tháng (₫)"
                   type="number"
                 />
-                <CustomFormField
-                  name="applicationFee"
-                  label="Application Fee"
-                  type="number"
-                />
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <CustomFormField
+                    name="securityDeposit"
+                    label="Tiền đặt cọc (₫)"
+                    type="number"
+                  />
+                  <CustomFormField
+                    name="applicationFee"
+                    label="Phí đăng ký (₫)"
+                    type="number"
+                  />
+                </div>
               </div>
             </div>
 
-            <hr className="my-6 border-gray-200" />
+            <Separator className="bg-border" />
 
             {/* Property Details */}
-            <div className="space-y-6">
-              <h2 className="text-lg font-semibold mb-4">Property Details</h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <h2 className="mb-4 text-2xl font-bold text-foreground">
+                Chi tiết bất động sản
+              </h2>
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                 <CustomFormField
                   name="beds"
-                  label="Number of Beds"
+                  label="Số phòng ngủ"
                   type="number"
                 />
                 <CustomFormField
                   name="baths"
-                  label="Number of Baths"
+                  label="Số phòng tắm"
                   type="number"
                 />
                 <CustomFormField
                   name="squareFeet"
-                  label="Square Feet"
+                  label="Diện tích (m²)"
                   type="number"
                 />
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+              <div className="grid grid-cols-1 gap-4 mt-4 md:grid-cols-2">
                 <CustomFormField
                   name="isPetsAllowed"
-                  label="Pets Allowed"
+                  label="Cho phép thú cưng"
                   type="switch"
                 />
                 <CustomFormField
                   name="isParkingIncluded"
-                  label="Parking Included"
+                  label="Bao gồm chỗ đậu xe"
                   type="switch"
-                />
-              </div>
-              <div className="mt-4">
-                <CustomFormField
-                  name="propertyType"
-                  label="Property Type"
-                  type="select"
-                  options={Object.keys(PropertyTypeEnum).map((type) => ({
-                    value: type,
-                    label: type,
-                  }))}
                 />
               </div>
             </div>
 
-            <hr className="my-6 border-gray-200" />
+            <Separator className="bg-border" />
 
             {/* Amenities and Highlights */}
             <div>
-              <h2 className="text-lg font-semibold mb-4">
-                Amenities and Highlights
+              <h2 className="mb-4 text-2xl font-bold text-foreground">
+                Tiện ích và Điểm nổi bật
               </h2>
-              <div className="space-y-6">
+              <div className="space-y-4">
                 <CustomFormField
                   name="amenities"
-                  label="Amenities"
+                  label="Tiện ích"
                   type="multi-select"
                   options={Object.keys(AmenityEnum).map((amenity) => ({
                     value: amenity,
-                    label: amenity,
+                    label: amenity
+                      .replace(/_/g, " ")
+                      .toLowerCase()
+                      .replace(/\b\w/g, (char) => char.toUpperCase()),
                   }))}
                 />
                 <CustomFormField
                   name="highlights"
-                  label="Highlights"
+                  label="Điểm nổi bật"
                   type="multi-select"
                   options={Object.keys(HighlightEnum).map((highlight) => ({
                     value: highlight,
-                    label: highlight,
+                    label: highlight
+                      .replace(/_/g, " ")
+                      .toLowerCase()
+                      .replace(/\b\w/g, (char) => char.toUpperCase()),
                   }))}
                 />
               </div>
             </div>
 
-            <hr className="my-6 border-gray-200" />
+            <Separator className="bg-border" />
 
             {/* Photos */}
             <div>
-              <h2 className="text-lg font-semibold mb-4">Photos</h2>
+              <h2 className="mb-4 text-2xl font-bold text-foreground">
+                Ảnh bất động sản
+              </h2>
               <CustomFormField
                 name="photoUrls"
-                label="Property Photos"
+                label="Tải ảnh lên"
                 type="file"
                 accept="image/*"
               />
             </div>
 
-            <hr className="my-6 border-gray-200" />
+            <Separator className="bg-border" />
 
-            {/* Additional Information */}
-            <div className="space-y-6">
-              <h2 className="text-lg font-semibold mb-4">
-                Additional Information
+            {/* Location Information */}
+            <div>
+              <h2 className="mb-4 text-2xl font-bold text-foreground">
+                Thông tin vị trí
               </h2>
-              <CustomFormField name="address" label="Address" />
-              <div className="flex justify-between gap-4">
-                <CustomFormField name="city" label="City" className="w-full" />
-                <CustomFormField
-                  name="state"
-                  label="State"
-                  className="w-full"
-                />
-                <CustomFormField
-                  name="postalCode"
-                  label="Postal Code"
-                  className="w-full"
-                />
+              <div className="space-y-4">
+                <CustomFormField name="address" label="Địa chỉ" />
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                  <CustomFormField name="city" label="Thành phố" />
+                  <CustomFormField name="state" label="Tỉnh/Thành phố" />
+                  <CustomFormField name="postalCode" label="Mã bưu chính" />
+                </div>
+                <CustomFormField name="country" label="Quốc gia" />
               </div>
-              <CustomFormField name="country" label="Country" />
             </div>
 
-            <Button type="submit" className=" w-full mt-8">
-              Create Property
+            <Button
+              type="submit"
+              className="w-full mt-8 bg-primary hover:bg-primary-500 text-primary-foreground"
+            >
+              Tạo bất động sản
             </Button>
           </form>
         </Form>

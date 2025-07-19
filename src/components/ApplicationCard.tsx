@@ -9,40 +9,14 @@ import {
   Calendar,
   DollarSign,
   User,
-  Building,
   Clock,
 } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
+import { Application } from "@/types/prismaTypes";
 
 interface ApplicationCardProps {
-  application: {
-    property: {
-      name: string;
-      photoUrls?: string[];
-      location: {
-        city: string;
-        country: string;
-      };
-      pricePerMonth: number;
-    };
-    status: "Approved" | "Denied" | "Pending";
-    lease?: {
-      startDate: string;
-      endDate: string;
-      nextPaymentDate: string;
-    };
-    tenant: {
-      name: string;
-      phoneNumber: string;
-      email: string;
-    };
-    manager: {
-      name: string;
-      phoneNumber: string;
-      email: string;
-    };
-  };
+  application: Application;
   userType: "manager" | "renter";
   children?: React.ReactNode;
 }
@@ -91,13 +65,13 @@ const ApplicationCard = ({
     userType === "manager" ? application.tenant : application.manager;
 
   return (
-    <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 mb-6">
+    <div className="mb-6 overflow-hidden transition-all duration-300 border shadow-md bg-card border-border rounded-2xl hover:shadow-lg">
       <div className="p-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Property Info Section */}
           <div className="lg:col-span-5">
-            <div className="flex flex-col sm:flex-row gap-4">
-              <div className="relative overflow-hidden rounded-xl flex-shrink-0">
+            <div className="flex flex-col gap-4 sm:flex-row">
+              <div className="relative flex-shrink-0 overflow-hidden rounded-xl">
                 <Image
                   src={imgSrc || "/placeholder.svg"}
                   alt={application.property.name}
@@ -110,18 +84,17 @@ const ApplicationCard = ({
                   }
                 />
                 {/* Property type badge */}
-                <div className="absolute top-3 left-3 bg-primary text-primary-foreground px-2 py-1 rounded-lg text-xs font-medium">
-                  <Building className="w-3 h-3 inline mr-1" />
-                  Bất động sản
+                <div className="absolute px-2 py-1 text-xs font-medium rounded-lg top-3 left-3 bg-primary text-primary-foreground">
+                  {application.property.propertyType}
                 </div>
               </div>
 
               <div className="flex flex-col justify-between flex-1">
                 <div>
-                  <h2 className="text-xl font-bold text-foreground mb-3 line-clamp-2">
+                  <h2 className="mb-3 text-xl font-bold text-foreground line-clamp-2">
                     {application.property.name}
                   </h2>
-                  <div className="flex items-center text-muted-foreground mb-4">
+                  <div className="flex items-center mb-4 text-muted-foreground">
                     <MapPin className="w-4 h-4 mr-2 text-primary" />
                     <span className="text-sm">
                       {application.property.location.city},{" "}
@@ -135,7 +108,7 @@ const ApplicationCard = ({
                     {application.property.pricePerMonth.toLocaleString("vi-VN")}
                     ₫
                   </span>
-                  <span className="text-muted-foreground text-sm">/tháng</span>
+                  <span className="text-sm text-muted-foreground">/tháng</span>
                 </div>
               </div>
             </div>
@@ -143,7 +116,7 @@ const ApplicationCard = ({
 
           {/* Status & Dates Section */}
           <div className="lg:col-span-4">
-            <div className="bg-accent/30 rounded-xl p-4 h-full">
+            <div className="h-full p-4 bg-accent/30 rounded-xl">
               <div className="flex items-center justify-between mb-4">
                 <span className="text-sm font-medium text-muted-foreground">
                   Trạng thái đơn
@@ -193,7 +166,9 @@ const ApplicationCard = ({
                       </div>
                       <span className="text-sm font-medium text-foreground">
                         {new Date(
-                          application.lease.nextPaymentDate
+                          new Date(application.applicationDate).setMonth(
+                            new Date(application.applicationDate).getMonth() + 1
+                          )
                         ).toLocaleDateString("vi-VN")}
                       </span>
                     </div>
@@ -205,7 +180,7 @@ const ApplicationCard = ({
 
           {/* Contact Person Section */}
           <div className="lg:col-span-3">
-            <div className="bg-accent/20 rounded-xl p-4 h-full">
+            <div className="h-full p-4 bg-accent/20 rounded-xl">
               <div className="flex items-center gap-2 mb-4">
                 <User className="w-5 h-5 text-primary" />
                 <h3 className="font-semibold text-foreground">
@@ -216,28 +191,28 @@ const ApplicationCard = ({
               <div className="flex items-start gap-3">
                 <div className="relative">
                   <User />
-                  <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-background"></div>
+                  <div className="absolute w-4 h-4 bg-green-500 border-2 rounded-full -bottom-1 -right-1 border-background"></div>
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <div className="font-semibold text-foreground mb-3 truncate">
+                  <div className="mb-3 font-semibold truncate text-foreground">
                     {contactPerson.name}
                   </div>
                   <div className="space-y-2">
                     <a
                       href={`tel:${contactPerson.phoneNumber}`}
-                      className="flex items-center gap-2 text-sm text-primary hover:text-primary-500 transition-colors group"
+                      className="flex items-center gap-2 text-sm transition-colors text-primary hover:text-primary-500 group"
                     >
-                      <PhoneCall className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                      <PhoneCall className="w-4 h-4 transition-transform group-hover:scale-110" />
                       <span className="truncate">
                         {contactPerson.phoneNumber}
                       </span>
                     </a>
                     <a
                       href={`mailto:${contactPerson.email}`}
-                      className="flex items-center gap-2 text-sm text-primary hover:text-primary-500 transition-colors group"
+                      className="flex items-center gap-2 text-sm transition-colors text-primary hover:text-primary-500 group"
                     >
-                      <Mail className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                      <Mail className="w-4 h-4 transition-transform group-hover:scale-110" />
                       <span className="truncate">{contactPerson.email}</span>
                     </a>
                   </div>

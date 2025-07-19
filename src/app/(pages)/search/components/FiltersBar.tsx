@@ -37,7 +37,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import { PropertyTypeIcons } from "@/lib/constants";
+import { PropertyTypeIcons } from "@/lib/constants"; // Import PropertyTypeIcons
 
 const FiltersBar = () => {
   const dispatch = useDispatch();
@@ -45,7 +45,6 @@ const FiltersBar = () => {
   const pathname = usePathname();
   const filters = useAppSelector((state) => state.global.filters);
   const viewMode = useAppSelector((state) => state.global.viewMode);
-
   const [searchInput, setSearchInput] = useState(filters.location);
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
 
@@ -79,7 +78,6 @@ const FiltersBar = () => {
     } else {
       newValue = value === "any" ? "any" : value;
     }
-
     const newFilters = { ...filters, [key]: newValue };
     dispatch(setFilters(newFilters));
     updateURL(newFilters);
@@ -87,7 +85,6 @@ const FiltersBar = () => {
 
   const handleLocationSearch = async () => {
     if (!searchInput.trim()) return;
-
     try {
       const response = await fetch(
         `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(
@@ -111,15 +108,20 @@ const FiltersBar = () => {
       console.error("Error search location:", err);
     }
   };
+
   const handleClearFilters = () => {
     const defaultFilters = {
       beds: "any",
       baths: "any",
       propertyType: "any",
-    };
-
+      priceRange: [null, null], // Reset price range
+      squareFeet: [null, null], // Reset square feet if applicable
+      location: "", // Clear location search
+      coordinates: [0, 0], // Reset coordinates
+    } as FiltersState; // Cast to FiltersState
     dispatch(setFilters(defaultFilters));
-    // updateURL(defaultFilters);
+    setSearchInput(""); // Clear search input field
+    updateURL(defaultFilters);
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -127,6 +129,7 @@ const FiltersBar = () => {
       handleLocationSearch();
     }
   };
+
   const getActiveFiltersCount = () => {
     let count = 0;
     if (filters.location && filters.location !== "") count++;
@@ -139,43 +142,42 @@ const FiltersBar = () => {
   };
 
   return (
-    <div className="w-full ">
-      <div className=" mx-auto px-4 py-4">
+    <div className="w-full">
+      <div className="px-4 py-4 mx-auto">
         {/* Mobile Layout */}
-        <div className="block lg:hidden space-y-4">
+        <div className="block space-y-4 lg:hidden">
           {/* Top Row - Search and View Toggle */}
           <div className="flex items-center gap-3">
             {/* Search Location */}
-            <div className="flex-1 relative">
+            <div className="relative flex-1">
               <div className="relative">
-                <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <MapPin className="absolute w-4 h-4 transform -translate-y-1/2 left-3 top-1/2 text-muted-foreground" />
                 <Input
-                  placeholder="Search location..."
+                  placeholder="Tìm kiếm địa điểm..."
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                   onKeyPress={handleKeyPress}
-                  className="pl-10 pr-12 h-11 rounded-xl border-gray-300 focus:border-primary-500 focus:ring-primary-500"
+                  className="pl-10 pr-12 h-11 rounded-xl border-border bg-accent text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-primary/50"
                 />
                 <Button
                   onClick={handleLocationSearch}
                   size="sm"
-                  className="absolute right-1 top-1/2 transform -translate-y-1/2 h-9 w-9 p-0 rounded-lg"
+                  className="absolute p-0 transform -translate-y-1/2 rounded-lg right-1 top-1/2 h-9 w-9 bg-primary hover:bg-primary-500 text-primary-foreground"
                 >
                   <Search className="w-4 h-4" />
                 </Button>
               </div>
             </div>
-
             {/* View Mode Toggle */}
-            <div className="flex border border-gray-300 rounded-xl overflow-hidden">
+            <div className="flex overflow-hidden border border-border rounded-xl bg-accent">
               <Button
                 variant="ghost"
                 size="sm"
                 className={cn(
-                  "px-3 py-2 rounded-none hover:bg-primary/50",
+                  "px-3 py-2 rounded-none hover:bg-primary/10",
                   viewMode === "list"
-                    ? "bg-primary text-white hover:bg-primary-500"
-                    : "text-gray-600"
+                    ? "bg-primary text-primary-foreground hover:bg-primary-500"
+                    : "text-muted-foreground"
                 )}
                 onClick={() => dispatch(setViewMode("list"))}
               >
@@ -185,10 +187,10 @@ const FiltersBar = () => {
                 variant="ghost"
                 size="sm"
                 className={cn(
-                  "px-3 py-2 rounded-none hover:bg-primary/50",
+                  "px-3 py-2 rounded-none hover:bg-primary/10",
                   viewMode === "grid"
-                    ? "bg-primary text-white hover:bg-primary-500"
-                    : "text-gray-600"
+                    ? "bg-primary text-primary-foreground hover:bg-primary-500"
+                    : "text-muted-foreground"
                 )}
                 onClick={() => dispatch(setViewMode("grid"))}
               >
@@ -196,19 +198,18 @@ const FiltersBar = () => {
               </Button>
             </div>
           </div>
-
           {/* Collapsible Filters */}
           <Collapsible open={isFiltersOpen} onOpenChange={setIsFiltersOpen}>
             <CollapsibleTrigger asChild>
               <Button
                 variant="outline"
-                className="w-full justify-between h-11 rounded-xl border-gray-300 bg-transparent"
+                className="justify-between w-full h-11 rounded-xl border-border bg-accent text-foreground hover:bg-accent/80"
               >
                 <div className="flex items-center gap-2">
-                  <Filter className="w-4 h-4" />
-                  <span>Filters</span>
+                  <Filter className="w-4 h-4 text-primary" />
+                  <span>Bộ lọc</span>
                   {getActiveFiltersCount() > 0 && (
-                    <span className="bg-primary-600 text-white text-xs px-2 py-1 rounded-full">
+                    <span className="px-2 py-1 text-xs rounded-full bg-primary text-primary-foreground">
                       {getActiveFiltersCount()}
                     </span>
                   )}
@@ -220,14 +221,14 @@ const FiltersBar = () => {
                 )}
               </Button>
             </CollapsibleTrigger>
-            <CollapsibleContent className="space-y-4 mt-4">
-              <Card>
+            <CollapsibleContent className="mt-4 space-y-4">
+              <Card className="border shadow-md bg-card border-border">
                 <CardContent className="p-4 space-y-4">
                   {/* Price Range */}
                   <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
-                      <DollarSign className="w-4 h-4" />
-                      <span>Price Range</span>
+                    <div className="flex items-center gap-2 text-sm font-medium text-foreground">
+                      <DollarSign className="w-4 h-4 text-primary" />
+                      <span>Khoảng giá</span>
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                       <Select
@@ -236,20 +237,23 @@ const FiltersBar = () => {
                           handleFilterChange("priceRange", value, true)
                         }
                       >
-                        <SelectTrigger className="rounded-lg">
-                          <SelectValue placeholder="Min">
+                        <SelectTrigger className="rounded-lg bg-accent border-border text-foreground">
+                          <SelectValue placeholder="Tối thiểu">
                             {formatPriceValue(filters.priceRange[0], true)}
                           </SelectValue>
                         </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="any">No Min</SelectItem>
-                          {[500, 1000, 1500, 2000, 3000, 5000, 10000].map(
-                            (price) => (
-                              <SelectItem key={price} value={price.toString()}>
-                                ${price.toLocaleString()}+
-                              </SelectItem>
-                            )
-                          )}
+                        <SelectContent className="bg-card border-border">
+                          <SelectItem value="any">
+                            Không giới hạn tối thiểu
+                          </SelectItem>
+                          {[
+                            5000000, 10000000, 15000000, 20000000, 30000000,
+                            50000000, 100000000,
+                          ].map((price) => (
+                            <SelectItem key={price} value={price.toString()}>
+                              {price.toLocaleString("vi-VN")}₫+
+                            </SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                       <Select
@@ -258,31 +262,33 @@ const FiltersBar = () => {
                           handleFilterChange("priceRange", value, false)
                         }
                       >
-                        <SelectTrigger className="rounded-lg">
-                          <SelectValue placeholder="Max">
+                        <SelectTrigger className="rounded-lg bg-accent border-border text-foreground">
+                          <SelectValue placeholder="Tối đa">
                             {formatPriceValue(filters.priceRange[1], false)}
                           </SelectValue>
                         </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="any">No Max</SelectItem>
-                          {[1000, 2000, 3000, 5000, 10000, 15000].map(
-                            (price) => (
-                              <SelectItem key={price} value={price.toString()}>
-                                ${price.toLocaleString()}
-                              </SelectItem>
-                            )
-                          )}
+                        <SelectContent className="bg-card border-border">
+                          <SelectItem value="any">
+                            Không giới hạn tối đa
+                          </SelectItem>
+                          {[
+                            10000000, 20000000, 30000000, 50000000, 100000000,
+                            150000000,
+                          ].map((price) => (
+                            <SelectItem key={price} value={price.toString()}>
+                              {price.toLocaleString("vi-VN")}₫
+                            </SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                     </div>
                   </div>
-
                   {/* Beds and Baths */}
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
-                        <Bed className="w-4 h-4" />
-                        <span>Beds</span>
+                      <div className="flex items-center gap-2 text-sm font-medium text-foreground">
+                        <Bed className="w-4 h-4 text-primary" />
+                        <span>Phòng ngủ</span>
                       </div>
                       <Select
                         value={filters.beds}
@@ -290,22 +296,24 @@ const FiltersBar = () => {
                           handleFilterChange("beds", value, null)
                         }
                       >
-                        <SelectTrigger className="rounded-lg">
-                          <SelectValue placeholder="Any" />
+                        <SelectTrigger className="rounded-lg bg-accent border-border text-foreground">
+                          <SelectValue placeholder="Bất kỳ" />
                         </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="any">Any</SelectItem>
-                          <SelectItem value="1">1+ bed</SelectItem>
-                          <SelectItem value="2">2+ beds</SelectItem>
-                          <SelectItem value="3">3+ beds</SelectItem>
-                          <SelectItem value="4">4+ beds</SelectItem>
+                        <SelectContent className="bg-card border-border">
+                          <SelectItem value="any">
+                            Bất kỳ số phòng ngủ nào
+                          </SelectItem>
+                          <SelectItem value="1">1+ phòng ngủ</SelectItem>
+                          <SelectItem value="2">2+ phòng ngủ</SelectItem>
+                          <SelectItem value="3">3+ phòng ngủ</SelectItem>
+                          <SelectItem value="4">4+ phòng ngủ</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
                     <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
-                        <Bath className="w-4 h-4" />
-                        <span>Baths</span>
+                      <div className="flex items-center gap-2 text-sm font-medium text-foreground">
+                        <Bath className="w-4 h-4 text-primary" />
+                        <span>Phòng tắm</span>
                       </div>
                       <Select
                         value={filters.baths}
@@ -313,24 +321,25 @@ const FiltersBar = () => {
                           handleFilterChange("baths", value, null)
                         }
                       >
-                        <SelectTrigger className="rounded-lg">
-                          <SelectValue placeholder="Any" />
+                        <SelectTrigger className="rounded-lg bg-accent border-border text-foreground">
+                          <SelectValue placeholder="Bất kỳ" />
                         </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="any">Any</SelectItem>
-                          <SelectItem value="1">1+ bath</SelectItem>
-                          <SelectItem value="2">2+ baths</SelectItem>
-                          <SelectItem value="3">3+ baths</SelectItem>
+                        <SelectContent className="bg-card border-border">
+                          <SelectItem value="any">
+                            Bất kỳ số phòng tắm nào
+                          </SelectItem>
+                          <SelectItem value="1">1+ phòng tắm</SelectItem>
+                          <SelectItem value="2">2+ phòng tắm</SelectItem>
+                          <SelectItem value="3">3+ phòng tắm</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
                   </div>
-
                   {/* Property Type */}
                   <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
-                      <Home className="w-4 h-4" />
-                      <span>Property Type</span>
+                    <div className="flex items-center gap-2 text-sm font-medium text-foreground">
+                      <Home className="w-4 h-4 text-primary" />
+                      <span>Loại bất động sản</span>
                     </div>
                     <Select
                       value={filters.propertyType || "any"}
@@ -338,17 +347,24 @@ const FiltersBar = () => {
                         handleFilterChange("propertyType", value, null)
                       }
                     >
-                      <SelectTrigger className="rounded-lg">
-                        <SelectValue placeholder="Any Type" />
+                      <SelectTrigger className="rounded-lg bg-accent border-border text-foreground">
+                        <SelectValue placeholder="Bất kỳ loại nào" />
                       </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="any">Any Type</SelectItem>
+                      <SelectContent className="bg-card border-border">
+                        <SelectItem value="any">Bất kỳ loại nào</SelectItem>
                         {Object.entries(PropertyTypeIcons).map(
                           ([type, Icon]) => (
                             <SelectItem key={type} value={type}>
                               <div className="flex items-center">
-                                <Icon className="w-4 h-4 mr-2" />
-                                <span>{type}</span>
+                                <Icon className="w-4 h-4 mr-2 text-primary" />
+                                <span>
+                                  {type === "APARTMENT" && "Căn hộ"}
+                                  {type === "HOUSE" && "Nhà"}
+                                  {type === "CONDO" && "Chung cư"}
+                                  {type === "TOWNHOUSE" && "Nhà phố"}
+                                  {type === "STUDIO" && "Căn hộ Studio"}
+                                  {type === "ROOM" && "Phòng"}
+                                </span>
                               </div>
                             </SelectItem>
                           )
@@ -358,45 +374,45 @@ const FiltersBar = () => {
                   </div>
                   <Button
                     className="w-full"
-                    variant={"outline"}
+                    variant={"default"}
                     onClick={handleClearFilters}
                   >
-                    Clear
+                    Xóa bộ lọc
                   </Button>
                 </CardContent>
               </Card>
             </CollapsibleContent>
           </Collapsible>
         </div>
-
         {/* Desktop Layout */}
-        <div className="hidden lg:flex items-center justify-between gap-6 w-full">
+        <div className="items-center justify-between hidden w-full gap-6 lg:flex">
           {/* Left Side - Filters */}
-          <div className="flex items-center justify-start gap-4 flex-1">
+          <div className="flex items-center justify-start flex-1 gap-4">
             {/* Search Location */}
             <div className="relative min-w-[280px]">
-              <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <MapPin className="absolute w-4 h-4 transform -translate-y-1/2 left-3 top-1/2 text-muted-foreground" />
               <Input
-                placeholder="Search location..."
+                placeholder="Tìm kiếm địa điểm..."
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 onKeyPress={handleKeyPress}
-                className="pl-10 pr-12 h-11 rounded-xl border-gray-300 focus:border-primary-500 focus:ring-primary-500"
+                className="pl-10 pr-12 h-11 rounded-xl border-border bg-accent text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-primary/50"
               />
               <Button
                 onClick={handleLocationSearch}
                 size="sm"
-                className="absolute right-1 top-1/2 transform -translate-y-1/2 h-9 w-9 p-0 rounded-lg"
+                className="absolute p-0 transform -translate-y-1/2 rounded-lg right-1 top-1/2 h-9 w-9 bg-primary hover:bg-primary-500 text-primary-foreground"
               >
                 <Search className="w-4 h-4" />
               </Button>
             </div>
-
             {/* Price Range */}
             <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1 text-sm text-gray-600">
-                <DollarSign className="w-4 h-4" />
-                <span className="hidden xl:inline">Price:</span>
+              <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                <DollarSign className="w-4 h-4 text-primary" />
+                <span className="hidden font-medium xl:inline text-foreground">
+                  Giá:
+                </span>
               </div>
               <div className="flex gap-1">
                 <Select
@@ -405,16 +421,21 @@ const FiltersBar = () => {
                     handleFilterChange("priceRange", value, true)
                   }
                 >
-                  <SelectTrigger className="w-24 h-10 rounded-lg border-gray-300">
+                  <SelectTrigger className="h-10 rounded-lg w-28 border-border bg-accent text-foreground">
                     <SelectValue>
                       {formatPriceValue(filters.priceRange[0], true)}
                     </SelectValue>
                   </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="any">No Min</SelectItem>
-                    {[500, 1000, 1500, 2000, 3000, 5000, 10000].map((price) => (
+                  <SelectContent className="bg-card border-border">
+                    <SelectItem value="any">
+                      Không giới hạn tối thiểu
+                    </SelectItem>
+                    {[
+                      5000000, 10000000, 15000000, 20000000, 30000000, 50000000,
+                      100000000,
+                    ].map((price) => (
                       <SelectItem key={price} value={price.toString()}>
-                        ${price / 1000}k+
+                        {price.toLocaleString("vi-VN")}₫+
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -425,23 +446,25 @@ const FiltersBar = () => {
                     handleFilterChange("priceRange", value, false)
                   }
                 >
-                  <SelectTrigger className="w-24 h-10 rounded-lg border-gray-300">
+                  <SelectTrigger className="h-10 rounded-lg w-28 border-border bg-accent text-foreground">
                     <SelectValue>
                       {formatPriceValue(filters.priceRange[1], false)}
                     </SelectValue>
                   </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="any">No Max</SelectItem>
-                    {[1000, 2000, 3000, 5000, 10000, 15000].map((price) => (
+                  <SelectContent className="bg-card border-border">
+                    <SelectItem value="any">Không giới hạn tối đa</SelectItem>
+                    {[
+                      10000000, 20000000, 30000000, 50000000, 100000000,
+                      150000000,
+                    ].map((price) => (
                       <SelectItem key={price} value={price.toString()}>
-                        ${price / 1000}k
+                        {price.toLocaleString("vi-VN")}₫
                       </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
               </div>
             </div>
-
             {/* Beds and Baths */}
             <div className="flex items-center gap-2">
               <div className="flex gap-1">
@@ -451,15 +474,15 @@ const FiltersBar = () => {
                     handleFilterChange("beds", value, null)
                   }
                 >
-                  <SelectTrigger className="w-28 h-10 rounded-lg border-gray-300">
-                    <SelectValue placeholder="Beds" />
+                  <SelectTrigger className="h-10 rounded-lg w-28 border-border bg-accent text-foreground">
+                    <SelectValue placeholder="Phòng ngủ" />
                   </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="any">Any beds</SelectItem>
-                    <SelectItem value="1">1+ bed</SelectItem>
-                    <SelectItem value="2">2+ beds</SelectItem>
-                    <SelectItem value="3">3+ beds</SelectItem>
-                    <SelectItem value="4">4+ beds</SelectItem>
+                  <SelectContent className="bg-card border-border">
+                    <SelectItem value="any">Bất kỳ phòng ngủ nào</SelectItem>
+                    <SelectItem value="1">1+ phòng ngủ</SelectItem>
+                    <SelectItem value="2">2+ phòng ngủ</SelectItem>
+                    <SelectItem value="3">3+ phòng ngủ</SelectItem>
+                    <SelectItem value="4">4+ phòng ngủ</SelectItem>
                   </SelectContent>
                 </Select>
                 <Select
@@ -468,19 +491,18 @@ const FiltersBar = () => {
                     handleFilterChange("baths", value, null)
                   }
                 >
-                  <SelectTrigger className="w-28 h-10 rounded-lg border-gray-300">
-                    <SelectValue placeholder="Baths" />
+                  <SelectTrigger className="h-10 rounded-lg w-28 border-border bg-accent text-foreground">
+                    <SelectValue placeholder="Phòng tắm" />
                   </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="any">Any baths</SelectItem>
-                    <SelectItem value="1">1+ bath</SelectItem>
-                    <SelectItem value="2">2+ baths</SelectItem>
-                    <SelectItem value="3">3+ baths</SelectItem>
+                  <SelectContent className="bg-card border-border">
+                    <SelectItem value="any">Bất kỳ phòng tắm nào</SelectItem>
+                    <SelectItem value="1">1+ phòng tắm</SelectItem>
+                    <SelectItem value="2">2+ phòng tắm</SelectItem>
+                    <SelectItem value="3">3+ phòng tắm</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
             </div>
-
             {/* Property Type */}
             <Select
               value={filters.propertyType || "any"}
@@ -488,54 +510,62 @@ const FiltersBar = () => {
                 handleFilterChange("propertyType", value, null)
               }
             >
-              <SelectTrigger className="w-36 h-10 rounded-lg border-gray-300">
-                <SelectValue placeholder="Home Type" />
+              <SelectTrigger className="h-10 rounded-lg w-36 border-border bg-accent text-foreground">
+                <SelectValue placeholder="Loại nhà" />
               </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="any">Any Type</SelectItem>
+              <SelectContent className="bg-card border-border">
+                <SelectItem value="any">Bất kỳ loại nào</SelectItem>
                 {Object.entries(PropertyTypeIcons).map(([type, Icon]) => (
                   <SelectItem key={type} value={type}>
                     <div className="flex items-center">
-                      <Icon className="w-4 h-4 mr-2" />
-                      <span>{type}</span>
+                      <Icon className="w-4 h-4 mr-2 text-primary" />
+                      <span>
+                        {type === "APARTMENT" && "Căn hộ"}
+                        {type === "HOUSE" && "Nhà"}
+                        {type === "CONDO" && "Chung cư"}
+                        {type === "TOWNHOUSE" && "Nhà phố"}
+                        {type === "STUDIO" && "Căn hộ Studio"}
+                        {type === "ROOM" && "Phòng"}
+                      </span>
                     </div>
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
-            <Button variant={"outline"} onClick={handleClearFilters}>
-              Clear
+            <Button
+              variant={"outline"}
+              onClick={handleClearFilters}
+              className=""
+            >
+              Xóa bộ lọc
             </Button>
           </div>
-
           {/* Right Side - View Mode */}
           <div className="flex items-center gap-4">
-            <div className="flex border border-gray-300 rounded-xl overflow-hidden">
+            <div className="flex overflow-hidden border border-border rounded-xl bg-accent">
               <Button
                 variant="ghost"
                 className={cn(
-                  "px-4 py-2 rounded-none hover:bg-primary/50",
+                  "px-4 py-2 rounded-none hover:bg-primary/10",
                   viewMode === "list"
-                    ? "bg-primary text-primary hover:bg-primary-500"
-                    : "text-gray-600"
+                    ? "bg-primary text-primary-foreground hover:bg-primary-500"
+                    : "text-muted-foreground"
                 )}
                 onClick={() => dispatch(setViewMode("list"))}
               >
                 <List className="w-4 h-4 mr-2" />
-                <span className="hidden xl:inline">List</span>
               </Button>
               <Button
                 variant="ghost"
                 className={cn(
-                  "px-4 py-2 rounded-none hover:bg-primary/50",
+                  "px-4 py-2 rounded-none hover:bg-primary/10",
                   viewMode === "grid"
-                    ? "bg-primary text-white hover:bg-primary-500"
-                    : "text-gray-600"
+                    ? "bg-primary text-primary-foreground hover:bg-primary-500"
+                    : "text-muted-foreground"
                 )}
                 onClick={() => dispatch(setViewMode("grid"))}
               >
                 <Grid className="w-4 h-4 mr-2" />
-                <span className="hidden xl:inline">Grid</span>
               </Button>
             </div>
           </div>

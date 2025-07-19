@@ -28,7 +28,7 @@ const SettingsForm = ({
   const toggleEditMode = () => {
     setIsEditMode(!editMode);
     if (editMode) {
-      form.reset(initialData); // Reset form to initial data when canceling edit
+      form.reset(initialData);
     }
   };
 
@@ -42,24 +42,19 @@ const SettingsForm = ({
   return (
     <div className="p-8 bg-background min-h-[calc(100vh-64px)]">
       {" "}
-      {/* Adjusted padding and added min-height */}
       <div className="mb-6">
         {" "}
-        {/* Increased margin-bottom */}
         <h1 className="text-3xl font-bold text-foreground">
           {" "}
-          {/* Larger, bolder title */}
           {`Cài đặt tài khoản ${userTypeLabel}`}
         </h1>
-        <p className="text-base text-muted-foreground mt-2">
+        <p className="mt-2 text-base text-muted-foreground">
           {" "}
-          {/* Adjusted text size and color */}
           Quản lý tùy chọn tài khoản và thông tin cá nhân của bạn.
         </p>
       </div>
-      <div className="bg-card border border-border rounded-xl p-8 shadow-lg">
+      <div className="p-8 border shadow-lg bg-card border-border rounded-xl">
         {" "}
-        {/* Enhanced card styling */}
         <Form {...form}>
           <form
             onSubmit={form.handleSubmit(handleSubmit)}
@@ -70,17 +65,15 @@ const SettingsForm = ({
             <CustomFormField name="email" label="Email" disabled={!editMode} />
             <CustomFormField
               name="phoneNumber"
-              label="Phone Number"
+              label="Số điện thoại"
               disabled={!editMode}
             />
-            <div className="pt-6 flex justify-end gap-4">
-              {" "}
-              {/* Aligned buttons to the right, added gap */}
+            <div className="flex justify-end gap-4 pt-6">
               <Button
                 type="button"
                 variant="outline"
                 onClick={toggleEditMode}
-                className="border-border text-foreground hover:bg-accent hover:text-foreground bg-transparent"
+                className="bg-transparent border-border text-foreground hover:bg-accent hover:text-foreground"
               >
                 {editMode ? "Hủy" : "Chỉnh sửa"}
               </Button>

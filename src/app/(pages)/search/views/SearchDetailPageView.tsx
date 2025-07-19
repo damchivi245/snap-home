@@ -10,8 +10,6 @@ import PropertyDetailsSection from "../[id]/components/sections/PropertyDetailsS
 import PropertyLocationSection from "../[id]/components/sections/PropertyLocationSection";
 import ImagePreviewsSection from "../[id]/components/sections/ImagePreviewsSection";
 
-
-
 const SearchDetailPageView = () => {
   const { id } = useParams();
   const propertyId = Number(id);
@@ -25,7 +23,7 @@ const SearchDetailPageView = () => {
   return (
     <div>
       <ImagePreviewsSection images={property?.photoUrls || []} />
-      <div className="flex flex-col md:flex-row justify-center gap-10 mx-10 md:w-2/3 md:mx-auto mt-16 mb-8">
+      <div className="flex flex-col justify-center gap-10 mx-10 mt-16 mb-8 md:flex-row md:w-2/3 md:mx-auto">
         <div className="order-2 md:order-1">
           <PropertyOverviewSection
             property={property}
@@ -43,7 +41,7 @@ const SearchDetailPageView = () => {
           <ContactSection onOpenModal={() => setIsModalOpen(true)} />
         </div>
       </div>
-      <div className="flex flex-col gap-2 px-10 w-full">
+      <div className="flex flex-col w-full gap-2 px-10">
         <PropertyLocationSection
           property={property}
           isLoading={isLoading}

@@ -43,7 +43,7 @@ const Navbar = () => {
     <div
       className={`fixed top-0 left-0 z-50 w-full backdrop-blur-md bg-background/95 border-b border-border h-[${NAVBAR_HEIGHT}px]`}
     >
-      <div className="flex items-center justify-between w-full px-4 sm:px-6 lg:px-8 py-3">
+      <div className="flex items-center justify-between w-full px-4 py-3 sm:px-6 lg:px-8">
         {/* Left Section */}
         <div className="flex items-center gap-4 md:gap-6">
           {isDashboard && (
@@ -54,7 +54,7 @@ const Navbar = () => {
 
           <Link href={"/"} className="cursor-pointer group" scroll={false}>
             <div className="flex items-center gap-3 transition-transform group-hover:scale-105">
-              <div className="p-2 bg-primary rounded-xl shadow-lg">
+              <div className="p-2 shadow-lg bg-primary rounded-xl">
                 <Image
                   src="/images/logo.svg"
                   alt="SnapHome Logo"
@@ -74,7 +74,7 @@ const Navbar = () => {
             <Button
               variant="default"
               size="sm"
-              className="bg-primary hover:bg-primary-500 text-primary-foreground shadow-md hover:shadow-lg transition-all duration-200"
+              className="transition-all duration-200 shadow-md bg-primary hover:bg-primary-500 text-primary-foreground hover:shadow-lg"
               onClick={() =>
                 router.push(
                   authUser.userRole?.toLowerCase() === "manager"
@@ -85,15 +85,13 @@ const Navbar = () => {
             >
               {authUser.userRole?.toLowerCase() === "manager" ? (
                 <>
-                  <PlusIcon className="size-4 mr-2" />
-                  <span className="hidden md:inline">Thêm bất động sản</span>
+                  <PlusIcon className="mr-2 size-4" />
+                  <span className="hidden md:inline">Thêm căn hộ mới</span>
                 </>
               ) : (
                 <>
-                  <Search className="size-4 mr-2" />
-                  <span className="hidden md:inline">
-                    Tìm kiếm bất động sản
-                  </span>
+                  <Search className="mr-2 size-4" />
+                  <span className="hidden md:inline">Tìm kiếm căn hộ</span>
                 </>
               )}
             </Button>
@@ -103,7 +101,7 @@ const Navbar = () => {
         {/* Center Section */}
         {!isDashboard && (
           <div className="hidden lg:block">
-            <p className="text-muted-foreground font-medium">
+            <p className="font-medium text-muted-foreground">
               Khám phá căn hộ cho thuê với công cụ tìm kiếm thông minh
             </p>
           </div>
@@ -114,15 +112,15 @@ const Navbar = () => {
           {authUser ? (
             <>
               {/* Notifications */}
-              <div className="hidden md:flex items-center gap-3">
+              <div className="items-center hidden gap-3 md:flex">
                 <div className="relative">
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="relative p-2 hover:bg-accent rounded-full"
+                    className="relative p-2 rounded-full hover:bg-accent"
                   >
                     <MessageCircle className="size-5 text-muted-foreground" />
-                    <Badge className="absolute -top-1 -right-1 size-5 p-0 bg-destructive text-primary-foreground text-xs flex items-center justify-center">
+                    <Badge className="absolute flex items-center justify-center p-0 text-xs -top-1 -right-1 size-5 bg-destructive text-primary-foreground">
                       3
                     </Badge>
                   </Button>
@@ -131,10 +129,10 @@ const Navbar = () => {
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="relative p-2 hover:bg-accent rounded-full"
+                    className="relative p-2 rounded-full hover:bg-accent"
                   >
                     <Bell className="size-5 text-muted-foreground" />
-                    <Badge className="absolute -top-1 -right-1 size-5 p-0 bg-destructive text-primary-foreground text-xs flex items-center justify-center">
+                    <Badge className="absolute flex items-center justify-center p-0 text-xs -top-1 -right-1 size-5 bg-destructive text-primary-foreground">
                       5
                     </Badge>
                   </Button>
@@ -143,20 +141,20 @@ const Navbar = () => {
 
               {/* User Dropdown */}
               <DropdownMenu>
-                <DropdownMenuTrigger className="flex items-center gap-3 px-3 py-1 rounded-xl hover:bg-primary/10 transition-colors">
+                <DropdownMenuTrigger className="flex items-center gap-3 px-3 py-1 transition-colors rounded-xl hover:bg-primary/10">
                   <Avatar className="size-8 ring-2 ring-primary-200">
                     <AvatarImage
                       src={authUser.userInfo?.image || "/placeholder.svg"}
                     />
-                    <AvatarFallback className="bg-primary text-primary-foreground font-semibold">
+                    <AvatarFallback className="font-semibold bg-primary text-primary-foreground">
                       {authUser.userRole?.[0].toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
-                  <div className="hidden md:block text-left">
+                  <div className="hidden text-left md:block">
                     <p className="text-sm font-semibold text-foreground">
                       {authUser.userInfo?.name || "Người dùng"}
                     </p>
-                    <p className="text-xs text-muted-foreground capitalize">
+                    <p className="text-xs capitalize text-muted-foreground">
                       {authUser.userRole?.toLowerCase() === "manager"
                         ? "Quản lý"
                         : "Khách thuê"}
@@ -165,10 +163,10 @@ const Navbar = () => {
                 </DropdownMenuTrigger>
 
                 <DropdownMenuContent
-                  className="w-56 bg-popover border border-border shadow-xl rounded-xl p-2"
+                  className="w-56 p-2 border shadow-xl bg-popover border-border rounded-xl"
                   align="end"
                 >
-                  <div className="px-3 py-2 border-b border-border mb-2">
+                  <div className="px-3 py-2 mb-2 border-b border-border">
                     <p className="font-semibold text-popover-foreground">
                       {authUser.userInfo?.name || "Người dùng"}
                     </p>
@@ -178,7 +176,7 @@ const Navbar = () => {
                   </div>
 
                   <DropdownMenuItem
-                    className="cursor-pointer hover:bg-primary-200/20 rounded-lg p-3 transition-colors"
+                    className="p-3 transition-colors rounded-lg cursor-pointer hover:bg-primary-200/20"
                     onClick={() =>
                       router.push(
                         authUser.userRole?.toLowerCase() === "manager"
@@ -188,14 +186,14 @@ const Navbar = () => {
                       )
                     }
                   >
-                    <LayoutDashboard className="size-4 mr-3 text-primary" />
+                    <LayoutDashboard className="mr-3 size-4 text-primary" />
                     <span className="font-medium text-popover-foreground">
                       Bảng điều khiển
                     </span>
                   </DropdownMenuItem>
 
                   <DropdownMenuItem
-                    className="cursor-pointer hover:bg-accent rounded-lg p-3 transition-colors"
+                    className="p-3 transition-colors rounded-lg cursor-pointer hover:bg-accent"
                     onClick={() =>
                       router.push(
                         `/${authUser.userRole.toLowerCase()}s/settings`,
@@ -203,17 +201,17 @@ const Navbar = () => {
                       )
                     }
                   >
-                    <Settings className="size-4 mr-3 text-muted-foreground" />
+                    <Settings className="mr-3 size-4 text-muted-foreground" />
                     <span className="text-popover-foreground">Cài đặt</span>
                   </DropdownMenuItem>
 
                   <DropdownMenuSeparator className="my-2 bg-border" />
 
                   <DropdownMenuItem
-                    className="cursor-pointer hover:bg-destructive/10 rounded-lg p-3 transition-colors text-destructive"
+                    className="p-3 transition-colors rounded-lg cursor-pointer hover:bg-destructive/10 text-destructive"
                     onClick={handleSignOut}
                   >
-                    <LogOut className="size-4 mr-3" />
+                    <LogOut className="mr-3 size-4" />
                     <span>Đăng xuất</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -224,13 +222,13 @@ const Navbar = () => {
               <Link href={"/signin"}>
                 <Button
                   variant="ghost"
-                  className="text-foreground hover:text-primary hover:bg-primary-200/20 font-medium transition-colors"
+                  className="font-medium transition-colors text-foreground hover:text-primary hover:bg-primary-200/20"
                 >
                   Đăng nhập
                 </Button>
               </Link>
               <Link href={"/signup"}>
-                <Button className="bg-primary hover:bg-primary-500 text-primary-foreground shadow-md hover:shadow-lg transition-all duration-200 font-medium">
+                <Button className="font-medium transition-all duration-200 shadow-md bg-primary hover:bg-primary-500 text-primary-foreground hover:shadow-lg">
                   Đăng ký
                 </Button>
               </Link>
