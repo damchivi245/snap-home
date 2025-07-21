@@ -520,12 +520,12 @@ const FiltersBar = () => {
                     <div className="flex items-center">
                       <Icon className="w-4 h-4 mr-2 text-primary" />
                       <span>
-                        {type === "APARTMENT" && "Căn hộ"}
-                        {type === "HOUSE" && "Nhà"}
-                        {type === "CONDO" && "Chung cư"}
-                        {type === "TOWNHOUSE" && "Nhà phố"}
-                        {type === "STUDIO" && "Căn hộ Studio"}
-                        {type === "ROOM" && "Phòng"}
+                        {type === "Rooms" && "Phòng trọ"}
+                        {type === "Tinyhouse" && "Nhà nhỏ"}
+                        {type === "Apartment" && "Căn hộ"}
+                        {type === "Villa" && "Biệt thự"}
+                        {type === "Townhouse" && "Nhà phố"}
+                        {type === "Cottage" && "Nhà tranh"}
                       </span>
                     </div>
                   </SelectItem>
