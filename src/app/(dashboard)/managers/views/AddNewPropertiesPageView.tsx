@@ -7,7 +7,6 @@ import { useCreatePropertyMutation, useGetAuthUserQuery } from "@/state/api";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, Resolver } from "react-hook-form";
 import { Button } from "@/components/ui/button";
-import imageCompression from "browser-image-compression";
 import { Separator } from "@/components/ui/separator";
 import { CustomFormField } from "@/components/FormField";
 import { AmenityEnum, HighlightEnum, PropertyTypeEnum } from "@/lib/constants";
@@ -49,16 +48,7 @@ const AddNewPropertyPageView = () => {
       if (key === "photoUrls") {
         const files = value as File[];
         for (const file of files) {
-          try {
-            const compressedFile = await imageCompression(file, {
-              maxSizeMB: 1,
-              maxWidthOrHeight: 1200,
-              useWebWorker: true,
-            });
-            formData.append("photos", compressedFile, compressedFile.name);
-          } catch (error) {
-            console.error("Lỗi nén ảnh:", error);
-          }
+          formData.append("photos", file, file.name);
         }
       } else if (Array.isArray(value)) {
         formData.append(key, JSON.stringify(value));
