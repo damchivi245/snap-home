@@ -36,13 +36,13 @@ const SearchPageView = () => {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className="w-full h-full bg-background">
+    <div className="w-full h-full mb-55 bg-background">
       {/* Search Header */}
-      <div className="bg-card border-b border-border shadow-sm">
-        <div className="max-w-full mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div className="border-b shadow-sm bg-card border-border">
+        <div className="max-w-full px-4 py-4 mx-auto sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-primary/10 rounded-lg">
+              <div className="p-2 rounded-lg bg-primary/10">
                 <Search className="w-5 h-5 text-primary" />
               </div>
               <div>
@@ -56,11 +56,11 @@ const SearchPageView = () => {
             </div>
 
             {/* View Toggle - Mobile */}
-            <div className="flex md:hidden items-center gap-2">
-              <button className="p-2 bg-accent hover:bg-accent/80 rounded-lg transition-colors">
+            <div className="flex items-center gap-2 md:hidden">
+              <button className="p-2 transition-colors rounded-lg bg-accent hover:bg-accent/80">
                 <List className="w-5 h-5 text-accent-foreground" />
               </button>
-              <button className="p-2 bg-accent hover:bg-accent/80 rounded-lg transition-colors">
+              <button className="p-2 transition-colors rounded-lg bg-accent hover:bg-accent/80">
                 <MapPin className="w-5 h-5 text-accent-foreground" />
               </button>
             </div>
@@ -70,22 +70,22 @@ const SearchPageView = () => {
 
       {/* Main Content */}
       <div
-        className="w-full mx-auto px-4 sm:px-6 lg:px-8 flex flex-col"
+        className="flex flex-col w-full px-4 mx-auto sm:px-6 lg:px-8"
         style={{
           height: `calc(100vh - ${NAVBAR_HEIGHT}px)`, // Subtract header height
         }}
       >
         {/* Filters Bar */}
-        <div className="py-4 border-b border-border bg-background sticky top-10 z-20">
+        <div className="sticky z-20 py-4 border-b border-border bg-background top-10">
           <FiltersBar />
         </div>
 
         {/* Search Results Layout */}
-        <div className="flex flex-col lg:flex-row flex-1 overflow-hidden gap-4 py-4">
+        <div className="flex flex-col h-full gap-4 py-4 lg:flex-row">
           {/* Map Section */}
-          <div className="lg:flex-1 h-64 lg:h-full bg-card rounded-xl border border-border shadow-sm overflow-hidden relative">
+          <div className="relative min-h-[300px] overflow-hidden border shadow-sm lg:flex-1 lg:h-full bg-card rounded-xl border-border">
             {/* Map Header */}
-            <div className="absolute top-4 left-4 z-10 bg-background/95 backdrop-blur-sm rounded-lg px-3 py-2 shadow-md border border-border">
+            <div className="absolute z-10 hidden px-3 py-2 border rounded-lg shadow-md md:block top-4 left-4 bg-background/95 backdrop-blur-sm border-border">
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-primary" />
                 <span className="text-sm font-medium text-foreground">
@@ -95,8 +95,8 @@ const SearchPageView = () => {
             </div>
 
             {/* Map Controls */}
-            <div className="absolute top-4 right-4 z-10 flex flex-col gap-2">
-              <button className="p-2 bg-background/95 backdrop-blur-sm hover:bg-accent rounded-lg shadow-md border border-border transition-colors">
+            <div className="absolute z-10 flex-col hidden gap-2 md:flex top-4 right-4">
+              <button className="p-2 transition-colors border rounded-lg shadow-md bg-background/95 backdrop-blur-sm hover:bg-accent border-border">
                 <Filter className="w-4 h-4 text-muted-foreground" />
               </button>
             </div>
@@ -105,7 +105,7 @@ const SearchPageView = () => {
           </div>
 
           {/* Listings Section */}
-          <div className="lg:w-96 xl:w-[28rem] flex flex-col bg-card rounded-xl border border-border shadow-sm overflow-hidden">
+          <div className="flex flex-col bg-card rounded-xl border border-border shadow-sm overflow-hidden w-full lg:w-96 xl:w-[28rem]">
             {/* Listings Header */}
             <div className="p-4 border-b border-border bg-background/50">
               <div className="flex items-center justify-between">
@@ -130,17 +130,17 @@ const SearchPageView = () => {
       </div>
 
       {/* Mobile Bottom Navigation */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-sm border-t border-border p-4 z-20">
+      <div className="fixed bottom-0 left-0 right-0 z-20 p-4 border-t lg:hidden bg-background/95 backdrop-blur-sm border-border">
         <div className="flex items-center justify-around max-w-md mx-auto">
-          <button className="flex flex-col items-center gap-1 p-2 rounded-lg hover:bg-accent transition-colors">
+          <button className="flex flex-col items-center gap-1 p-2 transition-colors rounded-lg hover:bg-accent">
             <List className="w-5 h-5 text-primary" />
             <span className="text-xs text-muted-foreground">Danh sách</span>
           </button>
-          <button className="flex flex-col items-center gap-1 p-2 rounded-lg hover:bg-accent transition-colors">
+          <button className="flex flex-col items-center gap-1 p-2 transition-colors rounded-lg hover:bg-accent">
             <MapPin className="w-5 h-5 text-muted-foreground" />
             <span className="text-xs text-muted-foreground">Bản đồ</span>
           </button>
-          <button className="flex flex-col items-center gap-1 p-2 rounded-lg hover:bg-accent transition-colors">
+          <button className="flex flex-col items-center gap-1 p-2 transition-colors rounded-lg hover:bg-accent">
             <Filter className="w-5 h-5 text-muted-foreground" />
             <span className="text-xs text-muted-foreground">Bộ lọc</span>
           </button>

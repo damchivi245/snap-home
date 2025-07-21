@@ -55,44 +55,42 @@ const Listings = () => {
 
   return (
     <div className="w-full">
-      <h3 className="text-sm px-4 font-bold">
+      <h3 className="px-4 mt-1 text-sm font-bold">
         {properties.length}{" "}
-        <span className="text-gray-700 font-normal">
-          căn hộ {filters.location}
+        <span className="font-normal text-gray-700">
+          căn hộ ở {filters.location}
         </span>
       </h3>
-      <div className="flex">
-        <div className="p-4 w-full">
-          {properties?.map((property) =>
-            viewMode === "grid" ? (
-              <Card
-                key={property.id}
-                property={property}
-                isFavorite={
-                  tenant?.favorites?.some(
-                    (fav: Property) => fav.id === property.id
-                  ) || false
-                }
-                onFavoriteToggle={() => handleFavoriteToggle(property.id)}
-                showFavoriteButton={!!authUser}
-                propertyLink={`/search/${property.id}`}
-              />
-            ) : (
-              <CardCompact
-                key={property.id}
-                property={property}
-                isFavorite={
-                  tenant?.favorites?.some(
-                    (fav: Property) => fav.id === property.id
-                  ) || false
-                }
-                onFavoriteToggle={() => handleFavoriteToggle(property.id)}
-                showFavoriteButton={!!authUser}
-                propertyLink={`/search/${property.id}`}
-              />
-            )
-          )}
-        </div>
+      <div className="w-full p-4">
+        {properties?.map((property) =>
+          viewMode === "grid" ? (
+            <Card
+              key={property.id}
+              property={property}
+              isFavorite={
+                tenant?.favorites?.some(
+                  (fav: Property) => fav.id === property.id
+                ) || false
+              }
+              onFavoriteToggle={() => handleFavoriteToggle(property.id)}
+              showFavoriteButton={!!authUser}
+              propertyLink={`/search/${property.id}`}
+            />
+          ) : (
+            <CardCompact
+              key={property.id}
+              property={property}
+              isFavorite={
+                tenant?.favorites?.some(
+                  (fav: Property) => fav.id === property.id
+                ) || false
+              }
+              onFavoriteToggle={() => handleFavoriteToggle(property.id)}
+              showFavoriteButton={!!authUser}
+              propertyLink={`/search/${property.id}`}
+            />
+          )
+        )}
       </div>
     </div>
   );

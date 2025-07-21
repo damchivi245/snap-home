@@ -25,8 +25,6 @@ const ResidenceCard = ({
   const [imgSrc, setImgSrc] = useState(
     property.photoUrls?.[0] || "/placeholder.svg?height=128&width=128"
   );
-  console.log("currentLease", currentLease);
-  console.log("property", property);
 
   return (
     <div className="flex flex-col justify-between flex-1 p-6 overflow-hidden border shadow-md bg-card border-border rounded-xl">

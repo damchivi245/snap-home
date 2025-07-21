@@ -29,7 +29,6 @@ const ApplicationsPageView = () => {
     userId: authUser?.cognitoInfo?.userId,
     userType: "tenant",
   });
-  console.log("applications", applications);
   if (isLoading) return <Loading />;
   if (isError || !applications)
     return (

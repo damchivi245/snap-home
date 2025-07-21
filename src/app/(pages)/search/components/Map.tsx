@@ -47,7 +47,7 @@ const Map = () => {
   if (isError || !properties) return <div>Failed to fetch properties</div>;
 
   return (
-    <div className="basis-3xl h-screen grow relative rounded-xl">
+    <div className="relative h-full rounded-xl">
       <div
         className="map-container rounded-xl"
         ref={mapContainerRef}
@@ -70,12 +70,16 @@ const createPropertyMarker = (property: Property, map: mapboxgl.Map) => {
       new mapboxgl.Popup().setHTML(
         `
         <div class="marker-popup">
-          <div class="marker-popup-image"></div>
+        <img src="${property.photoUrls[0]}" alt="${
+          property.name
+        }" class="marker-popup-image" />
           <div>
-            <a href="/search/${property.id}" target="_blank" class="marker-popup-title">${property.name}</a>
+            <a href="/search/${
+              property.id
+            }" target="_blank" class="marker-popup-title">${property.name}</a>
             <p class="marker-popup-price">
-              $${property.pricePerMonth}
-              <span class="marker-popup-price-unit"> / month</span>
+             ${property.pricePerMonth.toLocaleString("vi-VN")}₫
+              <span class="marker-popup-price-unit !text-white"> / tháng</span>
             </p>
           </div>
         </div>

@@ -62,7 +62,7 @@ const HeroSection = () => {
     <div className="relative h-screen overflow-hidden">
       {/* Background Image */}
       <Image
-        src={"/images/landing-splash.jpg"}
+        src={"/images/miami-bayside-landscape.jpg"}
         alt="Tìm kiếm nhà ở"
         fill
         className="object-cover object-center"
@@ -70,18 +70,18 @@ const HeroSection = () => {
       />
 
       {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/70" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/50" />
 
       {/* Content Container */}
       <div className="relative z-10 flex items-center justify-center h-full px-4 sm:px-6 lg:px-8">
         <div className="w-full max-w-5xl text-center">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 mb-3 text-sm font-medium text-white bg-white/10 backdrop-blur-sm rounded-full border border-white/20">
+          <div className="inline-flex items-center gap-2 px-4 py-2 mb-3 text-sm font-medium text-white border rounded-full bg-white/10 backdrop-blur-sm border-white/20">
             <span>Tìm kiếm căn hộ cao cấp hàng đầu Việt Nam</span>
           </div>
 
           {/* Main Heading */}
-          <h1 className="mb-3 text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight">
+          <h1 className="mb-3 text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl">
             Bắt đầu hành trình tìm kiếm
             <span className="block text-transparent bg-gradient-to-r from-primary-300 to-primary bg-clip-text">
               ngôi nhà hoàn hảo
@@ -89,29 +89,29 @@ const HeroSection = () => {
           </h1>
 
           {/* Subtitle */}
-          <p className="mb-6 text-lg sm:text-xl lg:text-2xl text-gray-200 max-w-3xl mx-auto leading-relaxed">
+          <p className="max-w-3xl mx-auto mb-6 text-lg leading-relaxed text-gray-200 sm:text-xl lg:text-2xl">
             Khám phá hàng nghìn căn hộ cho thuê được tuyển chọn kỹ lưỡng, phù
             hợp với phong cách sống và nhu cầu của bạn
           </p>
 
           {/* Search Section */}
           <div className="max-w-2xl mx-auto">
-            <div className="flex flex-col sm:flex-row gap-3 p-2 bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl">
+            <div className="flex flex-col gap-3 p-2 shadow-2xl sm:flex-row bg-white/95 backdrop-blur-sm rounded-2xl">
               <div className="relative flex-1">
-                <MapPin className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <MapPin className="absolute w-5 h-5 text-gray-400 transform -translate-y-1/2 left-4 top-1/2" />
                 <Input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onKeyPress={handleKeyPress}
                   placeholder="Tìm theo thành phố, quận huyện hoặc địa chỉ..."
-                  className="pl-12 pr-4 py-4 text-lg border-none bg-transparent focus:ring-0 focus:outline-none placeholder:text-gray-500"
+                  className="py-4 pl-12 pr-4 text-lg bg-transparent border-none focus:ring-0 focus:outline-none placeholder:text-gray-500"
                 />
               </div>
               <Button
                 onClick={handleLocationSearch}
                 size="lg"
-                className="px-8 py-4 text-lg font-semibold bg-primary hover:to-primary-500 text-white rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl"
+                className="px-8 py-4 text-lg font-semibold text-white transition-all duration-200 shadow-lg bg-primary hover:to-primary-500 rounded-xl hover:shadow-xl"
               >
                 <Search className="w-5 h-5 mr-2" />
                 Tìm kiếm
@@ -120,7 +120,7 @@ const HeroSection = () => {
 
             {/* Popular Searches */}
             <div className="mt-6 text-center">
-              <p className="text-sm text-gray-300 mb-3">Tìm kiếm phổ biến:</p>
+              <p className="mb-3 text-sm text-gray-300">Tìm kiếm phổ biến:</p>
               <div className="flex flex-wrap justify-center gap-2">
                 {[
                   "Hà Nội",
@@ -135,7 +135,7 @@ const HeroSection = () => {
                       setSearchQuery(city);
                       dispatch(setFilters({ location: city }));
                     }}
-                    className="px-4 py-2 text-sm text-white bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full border border-white/20 transition-all duration-200 hover:scale-105"
+                    className="px-4 py-2 text-sm text-white transition-all duration-200 border rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border-white/20 hover:scale-105"
                   >
                     {city}
                   </button>
@@ -145,26 +145,26 @@ const HeroSection = () => {
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-3 gap-4 md:gap-8 mt-4 max-w-3xl mx-auto">
+          <div className="grid max-w-3xl grid-cols-3 gap-4 mx-auto mt-4 md:gap-8">
             <div className="text-center">
-              <div className="text-xl sm:text-4xl font-bold text-white mb-2">
+              <div className="mb-2 text-xl font-bold text-white sm:text-4xl">
                 10,000+
               </div>
-              <div className="text-gray-300 text-sm md:text-base">Căn hộ</div>
+              <div className="text-sm text-gray-300 md:text-base">Căn hộ</div>
             </div>
             <div className="text-center">
-              <div className="text-xl sm:text-4xl font-bold text-white mb-2">
+              <div className="mb-2 text-xl font-bold text-white sm:text-4xl">
                 50+
               </div>
-              <div className="text-gray-300 text-sm md:text-base">
+              <div className="text-sm text-gray-300 md:text-base">
                 Thành phố
               </div>
             </div>
             <div className="text-center">
-              <div className="text-xl sm:text-4xl font-bold text-white mb-2">
+              <div className="mb-2 text-xl font-bold text-white sm:text-4xl">
                 99%
               </div>
-              <div className="text-gray-300 text-sm md:text-base">
+              <div className="text-sm text-gray-300 md:text-base">
                 Khách hàng hài lòng
               </div>
             </div>
