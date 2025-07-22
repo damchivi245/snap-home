@@ -7,6 +7,7 @@ import { NAVBAR_HEIGHT } from "@/lib/constants";
 import { useGetAuthUserQuery } from "@/state/api";
 import { usePathname, useRouter } from "next/navigation";
 import { SidebarProvider } from "../ui/sidebar";
+import Loading from "../Loading";
 
 const DashboardLayoutWrapper = ({ children }: { children: ReactNode }) => {
   const { data: authUser, isLoading: authLoading } = useGetAuthUserQuery();
@@ -35,7 +36,12 @@ const DashboardLayoutWrapper = ({ children }: { children: ReactNode }) => {
     }
   }, [authUser, pathname, router]);
 
-  if (isLoading || authLoading) return <>Loading...</>;
+  if (isLoading || authLoading)
+    return (
+      <>
+        <Loading />
+      </>
+    );
   if (!authUser?.userRole) return null;
 
   return (

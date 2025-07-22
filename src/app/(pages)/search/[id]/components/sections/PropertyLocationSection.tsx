@@ -1,3 +1,4 @@
+import Loading from "@/components/Loading";
 import { Compass, MapPin } from "lucide-react";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
@@ -40,7 +41,12 @@ const PropertyLocationSection = ({
     return () => map.remove();
   }, [property, isError, isLoading]);
 
-  if (isLoading) return <>Loading...</>;
+  if (isLoading)
+    return (
+      <>
+        <Loading />
+      </>
+    );
   if (isError || !property) {
     return <>Property not Found</>;
   }
