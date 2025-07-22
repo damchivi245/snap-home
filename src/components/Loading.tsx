@@ -4,7 +4,7 @@ import React from "react";
 const Loading = () => {
   return (
     <div className="fixed inset-0 flex gap-2 items-center justify-center bg-background/50">
-      <Loader2 className="size-24 animate-spin text-primary-700" />
+      <Loader2 className="size-16 animate-spin text-primary-700" />
       <span className="text-sm font-medium text-primary-700">Loading...</span>
     </div>
   );

@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import Loading from "@/components/Loading";
 
 const PropertyOverviewSection = ({
   property,
@@ -19,7 +20,9 @@ const PropertyOverviewSection = ({
 }: PropertySectionProps) => {
   if (isLoading)
     return (
-      <div className="py-8 text-center text-muted-foreground">Đang tải...</div>
+      <div>
+        <Loading />
+      </div>
     );
   if (isError || !property) {
     return (
@@ -110,7 +113,7 @@ const PropertyOverviewSection = ({
         <h2 className="mb-4 text-xl font-bold text-foreground">
           Giới thiệu về {property.name}
         </h2>
-        <p className="leading-relaxed text-muted-foreground">
+        <p className="leading-relaxed text-muted-foreground whitespace-pre-line">
           {property.description}
         </p>
       </div>

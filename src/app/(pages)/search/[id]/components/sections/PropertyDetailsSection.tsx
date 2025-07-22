@@ -6,6 +6,7 @@ import { HelpCircle, Car, PawPrint } from "lucide-react";
 
 import { Separator } from "@/components/ui/separator";
 import { formatEnumString } from "@/lib/utils";
+import Loading from "@/components/Loading";
 
 const PropertyDetailsSection = ({
   property,
@@ -14,7 +15,9 @@ const PropertyDetailsSection = ({
 }: PropertySectionProps) => {
   if (isLoading)
     return (
-      <div className="text-center py-8 text-muted-foreground">Đang tải...</div>
+      <div>
+        <Loading />
+      </div>
     );
   if (isError || !property) {
     return (
