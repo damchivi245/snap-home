@@ -200,12 +200,14 @@ const ApplicationCard = ({
                   </div>
                   <div className="space-y-2">
                     <a
-                      href={`tel:${contactPerson.phoneNumber}`}
+                      href={`tel:${
+                        application.phoneNumber || contactPerson.phoneNumber
+                      }`}
                       className="flex items-center gap-2 text-sm transition-colors text-primary hover:text-primary-500 group"
                     >
                       <PhoneCall className="w-4 h-4 transition-transform group-hover:scale-110" />
                       <span className="truncate">
-                        {contactPerson.phoneNumber}
+                        {application.phoneNumber || contactPerson.phoneNumber}
                       </span>
                     </a>
                     <a
