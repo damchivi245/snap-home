@@ -38,12 +38,14 @@ const ContactSection = ({ onOpenModal }: ContactWidgetProps) => {
             </div>
           </div>
         </div>
+
         <Button
           className="w-full py-6 text-lg font-semibold transition-all duration-200 shadow-md bg-primary hover:bg-primary-500 text-primary-foreground rounded-xl hover:shadow-lg"
           onClick={handleButtonClick}
         >
           {authUser ? "Thuê căn hộ" : "Đăng nhập để thuê"}
         </Button>
+
         <Separator className="my-6 bg-border" />
         <div className="space-y-2 text-sm">
           <div className="text-muted-foreground">

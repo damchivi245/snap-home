@@ -83,7 +83,7 @@ const ApplicationsPageView = () => {
         return {
           label: "Từ chối",
           bgColor: "bg-red-50 border border-red-200",
-          textColor: "text-white",
+          textColor: "text-red-800",
           icon: (
             <XCircle className="w-5 h-5 text-red-600 mt-0.5 flex-shrink-0" />
           ),
@@ -236,10 +236,7 @@ const ApplicationsPageView = () => {
                             </>
                           )}
                           {application.status === "Denied" && (
-                            <Button
-                              variant="outline"
-                              className="flex items-center w-full gap-2 bg-transparent border-border text-foreground hover:bg-accent hover:text-foreground"
-                            >
+                            <Button variant="outline">
                               <FileText className="w-4 h-4" />
                               <span>Liên hệ người thuê</span>
                             </Button>
