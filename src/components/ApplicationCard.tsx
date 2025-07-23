@@ -17,7 +17,7 @@ import { Application } from "@/types/prismaTypes";
 
 interface ApplicationCardProps {
   application: Application;
-  userType: "manager" | "renter";
+  userType: "manager" | "tenant";
   children?: React.ReactNode;
 }
 
@@ -63,6 +63,7 @@ const ApplicationCard = ({
   const statusConfig = getStatusConfig(application.status);
   const contactPerson =
     userType === "manager" ? application.tenant : application.manager;
+
   const phone =
     userType === "manager"
       ? application.tenant?.phoneNumber || application.phoneNumber
