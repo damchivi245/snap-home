@@ -175,7 +175,7 @@ const ApplicationsPageView = () => {
             <ApplicationCard
               key={application.id}
               application={application}
-              userType="renter"
+              userType="tenant"
             >
               <div className="p-4 border-t border-border bg-accent/30">
                 <div className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-center">
