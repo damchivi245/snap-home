@@ -63,7 +63,10 @@ const ApplicationCard = ({
   const statusConfig = getStatusConfig(application.status);
   const contactPerson =
     userType === "manager" ? application.tenant : application.manager;
-
+  const phone =
+    userType === "manager"
+      ? application.tenant?.phoneNumber || application.phoneNumber
+      : application.manager?.phoneNumber || "Chưa thêm liên lạc";
   return (
     <div className="mb-6 overflow-hidden transition-all duration-300 border shadow-md bg-card border-border rounded-2xl hover:shadow-lg">
       <div className="p-6">
@@ -200,15 +203,11 @@ const ApplicationCard = ({
                   </div>
                   <div className="space-y-2">
                     <a
-                      href={`tel:${
-                        application.phoneNumber || contactPerson.phoneNumber
-                      }`}
+                      href={`tel:${phone}`}
                       className="flex items-center gap-2 text-sm transition-colors text-primary hover:text-primary-500 group"
                     >
                       <PhoneCall className="w-4 h-4 transition-transform group-hover:scale-110" />
-                      <span className="truncate">
-                        {application.phoneNumber || contactPerson.phoneNumber}
-                      </span>
+                      <span className="truncate">{phone}</span>
                     </a>
                     <a
                       href={`mailto:${contactPerson.email}`}
