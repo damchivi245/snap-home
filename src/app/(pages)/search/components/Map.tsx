@@ -28,7 +28,6 @@ const Map = () => {
       center: filters.coordinates || [-74.5, 40],
       zoom: 9,
       projection: "globe",
-
       pitch: 45,
       bearing: -30,
     });

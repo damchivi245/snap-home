@@ -19,14 +19,54 @@ const PropertyLocationSection = ({
     const map = new mapboxgl.Map({
       language: "vi",
       container: mapContainerRef.current!,
-      style: "mapbox://styles/damchivi/cmd5n9x1c00qy01s9d8da0fgh",
+      style: "mapbox://styles/mapbox/outdoors-v12",
       center: [
         property.location.coordinates.longitude,
         property.location.coordinates.latitude,
       ],
-      zoom: 14,
+      zoom: 9,
+      projection: "globe",
+      pitch: 45,
+      bearing: -30,
     });
+    map.on("style.load", () => {
+      map.setFog({});
 
+      map.addSource("mapbox-dem", {
+        type: "raster-dem",
+        url: "mapbox://mapbox.terrain-rgb",
+        tileSize: 512,
+        maxzoom: 14,
+      });
+
+      map.setTerrain({ source: "mapbox-dem", exaggeration: 1.5 });
+      map.addLayer({
+        id: "3d-buildings",
+        source: "composite",
+        "source-layer": "building",
+        filter: ["==", "extrude", "true"],
+        type: "fill-extrusion",
+        minzoom: 15,
+        paint: {
+          "fill-extrusion-color": "#aaa",
+
+          // Chiều cao và base của tòa nhà
+          "fill-extrusion-height": ["get", "height"],
+          "fill-extrusion-base": ["get", "min_height"],
+          "fill-extrusion-opacity": 0.6,
+        },
+      });
+
+      map.addLayer({
+        id: "sky",
+        type: "sky",
+        paint: {
+          "sky-type": "atmosphere",
+          "sky-atmosphere-sun": [0.0, 0.0],
+          "sky-atmosphere-sun-intensity": 15,
+        },
+      });
+    });
     const marker = new mapboxgl.Marker()
       .setLngLat([
         property.location.coordinates.longitude,
